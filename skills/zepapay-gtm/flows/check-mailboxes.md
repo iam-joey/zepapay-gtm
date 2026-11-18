@@ -63,6 +63,7 @@ sending settings.
 
 ## Next
 
-Add a `Mailbox check` row to the team log, then write the version release in
-the `GTM Version Releases` table (`flows/log.md`).
-Both are in `flows/log.md`.
+Add a `Mailbox check` row to the team log (`flows/log.md`) and stop.
+
+The version release (step 9, `GTM Version Releases` table) is the next step,
+in its own reply.

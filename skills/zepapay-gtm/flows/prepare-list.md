@@ -84,6 +84,8 @@ different kinds of company, propose a different split and say why.
 
 Log it (`flows/log.md`, step `Clean the list`): how many are ready per
 segment, how many were skipped and held, and the skipped people with their
-reasons in the row's page (copy from `skipped.csv`).
+reasons in the row's page (copy from `skipped.csv`). The row's Link is the
+`With Emails` Apollo list.
 
-When the segments are built, continue with `flows/write-emails.md`.
+Stop here. Writing the emails (`flows/write-emails.md`) is the next step, in
+its own reply.

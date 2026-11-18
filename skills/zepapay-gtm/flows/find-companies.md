@@ -56,7 +56,7 @@ Save the companies to `gtm-runs/<list>/companies_found.csv` with the columns
 Tell the rep:
 
 - how many companies came back, and the filters used
-- the first 15 to 20 by name and domain
+- the companies themselves, shown as `SKILL.md` says ("Show lists as a visual")
 - anything that looks off (companies with no website, obvious non-matches)
 
 Then ask what they want changed. Expect one or two rounds of tightening
@@ -112,5 +112,6 @@ Name the list after the request, with `TEST` while the team is testing:
 
 ## 6. Next
 
-When the rep is happy with the companies, continue with
-`flows/find-people.md` to find the right people inside them.
+When the rep is happy with the companies and the row is logged, stop.
+Finding the people (`flows/find-people.md`) is the next step, in its own
+reply.

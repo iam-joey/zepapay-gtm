@@ -155,8 +155,9 @@ something went wrong that they need to understand before choosing.
 | 8 | Check which mailboxes are warmed up | `flows/check-mailboxes.md` | Free |
 | 9 | Version release | `flows/log.md` | Free |
 
-**After every step, add a row to the team log** (`flows/log.md`). Do it before
-starting the next step, and without being asked.
+**After every step, add a row to the team log** (`flows/log.md`), without
+being asked, before you report the step. Every row has a link; `flows/log.md`
+says which one. A step with no link in its row is not finished.
 
 ## Where to start
 
@@ -184,8 +185,9 @@ still apply to what you load. Before step 7, the list is always checked for
 verified emails, 3 per company and earlier contact, whoever built it. Note in
 the log where the run started.
 
-If the request covers several steps ("find casinos in Brazil and set up a
-campaign"), do them in order and stop wherever a step needs the rep's yes.
+If the request covers several steps ("find casinos in Brazil and get me the
+decision makers"), do the first one only, report it and stop. One step per
+reply holds even when the rep asked for several at once.
 
 ## How to work with the rep
 
@@ -209,7 +211,7 @@ files means the folder this file is in.
 - **Never load a lead that is not verified.** The scripts enforce this; do not
   work around them by editing the segment files by hand.
 - **Never skip the log.** If the shared log cannot be reached, save the entry
-  locally and say so.
+  locally, say so, and stop the run until it works again.
 - **Never break a claims rule.** The `highrisk-cold-email` skill holds what
   each brand may say. No approval promises, no rates, fees or settlement
   times, no invented facts, whatever the rep's rules say.

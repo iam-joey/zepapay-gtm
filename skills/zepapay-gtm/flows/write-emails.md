@@ -136,6 +136,9 @@ Stop here and wait for the rep to approve or ask for changes.
 ## 6. After the rep approves
 
 Add a `Write emails` row to the team log (`flows/log.md`) naming the brand,
-the angles and the timing. Then continue with `flows/load-smartlead.md`.
+the angles and the timing. The row's Link is the `With Emails` Apollo list.
+
+Stop here. Loading into Smartlead (`flows/load-smartlead.md`) is the next
+step, in its own reply, on the rep's word.
 
 Never send an email, and never start a campaign.

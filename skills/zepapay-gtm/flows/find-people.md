@@ -36,7 +36,11 @@ LinkedIn URL.
 Save the results to `gtm-runs/<list>/people_found.csv` with the columns
 `apollo_id,first_name,last_name_masked,title,company,has_email`.
 
-Log it (`flows/log.md`, step `Find people`).
+Then save everyone found as an Apollo list, `<List name> People Found | TEST`
+(how: section 3b). It is free, and the log row needs its link.
+
+Log it (`flows/log.md`, step `Find people`) with that link, give the rep the
+link, and stop. Sorting is the next step, in its own reply.
 
 ## 3. Sort and trim: 3 per company
 
@@ -64,19 +68,23 @@ Report it as numbers the rep can decide on: "221 people picked at 104
 companies: 35 finance, 160 leadership, 26 tech. 169 skipped: 66 have no email
 in Apollo, 52 were over 3 per company, 51 are not decision makers."
 
-Log it (step `Sort and trim`), with the skipped people and their reasons in
-the row's page. Add the Apollo list links from 3b to both rows once the lists
-exist.
+Then save the picked people as an Apollo list, `<List name> Decision Makers |
+TEST` (section 3b), reusing the contacts made in step 2.
+
+Log it (step `Sort and trim`) with that link, and the skipped people and their
+reasons in the row's page.
 
 ## 3b. Save the people in Apollo lists, free
 
-Do this on every run, right after sorting. The team log needs a link for each
-step, and a search on its own leaves nothing in Apollo to link to. It costs no
-credits.
+Do this on every run. The team log needs a link for each step, and a search
+on its own leaves nothing in Apollo to link to. It costs no credits.
 
-Make two contact lists: everyone found (`<List name> People Found | TEST`)
-and the picked people (`<List name> Decision Makers | TEST`). Put the first
-link on the `Find people` log row and the second on the `Sort and trim` row.
+There are two contact lists: everyone found (`<List name> People Found |
+TEST`), made at the end of step 2, and the picked people (`<List name>
+Decision Makers | TEST`), made at the end of step 3. The first link goes on
+the `Find people` log row and the second on the `Sort and trim` row. Save the
+contact ids to `contact_ids.csv` when the contacts are created; step 3 and
+step 4 reuse them.
 
 Tell the rep two things: the contacts carry no email and only a short last
 name until emails are fetched, and contacts cannot be removed from Apollo
@@ -169,8 +177,10 @@ Both steps are free:
    give the rep its link.
 
 Log it (step `Get emails`), with the credits used and the link to the
-`With Emails` list. Then continue with
-`flows/prepare-list.md`.
+`With Emails` list.
+
+Stop here. Cleaning the list (`flows/prepare-list.md`) is the next step, in
+its own reply.
 
 ## What not to use
 

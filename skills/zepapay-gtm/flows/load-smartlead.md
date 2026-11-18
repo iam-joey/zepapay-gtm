@@ -52,7 +52,9 @@ status, or delete anything.
 
 ## Next
 
-1. Log it (`flows/log.md`, step `Load to Smartlead`): each campaign's name,
-   its lead count as read back from Smartlead, and its link.
-2. Check the mailboxes: `flows/check-mailboxes.md`.
-3. Write the version release: `flows/log.md`.
+Log it (`flows/log.md`, step `Load to Smartlead`): each campaign's name, its
+lead count as read back from Smartlead, and its link. Give the rep every
+campaign's link in the reply.
+
+Stop here. The mailbox check (`flows/check-mailboxes.md`) is the next step, in
+its own reply. The version release comes after that, in a third.

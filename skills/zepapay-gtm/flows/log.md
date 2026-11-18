@@ -43,7 +43,32 @@ Add the row as soon as the step is finished, before moving to the next one.
 | Kept | Number | Companies or people kept by this step |
 | Skipped | Number | Companies or people left out by this step |
 | Credits used | Number | Apollo credits spent in this step, 0 if none |
-| Link | URL | Required on every row. The Apollo list, the Smartlead campaign, or for `Research` the source page. If the step has not made a link yet, make it first (save the list in Apollo), then write the row. |
+| Link | URL | Required on every row. Which link is in the table below. If the step has not made its link yet, make it first, then write the row. |
+
+### Which link goes on which row
+
+| Step | Link |
+|---|---|
+| Research | The Apollo list if one was made, otherwise the main source page |
+| Find companies | The Apollo company list |
+| Find people | The `People Found` Apollo list |
+| Sort and trim | The `Decision Makers` Apollo list |
+| Review and refine | The new `Decision Makers v2` (v3, ...) Apollo list |
+| Get emails | The `With Emails` Apollo list |
+| Clean the list | The `With Emails` Apollo list |
+| Write emails | The `With Emails` Apollo list |
+| Load to Smartlead | The first campaign in Smartlead. Every campaign's link goes in the row's page. |
+| Mailbox check | Smartlead's email accounts page, `https://app.smartlead.ai/app/email-accounts` |
+
+A Smartlead campaign link is
+`https://app.smartlead.ai/app/email-campaign/<campaign id>/analytics`.
+
+The one exception: the rep brought their own file and nothing from it is in
+Apollo or Smartlead yet. Then leave Link empty and start the Result with "Own
+file, no link yet."
+
+Before you tell the rep a step is done, read the row back and check the Link
+cell is filled. Give the same link in the reply.
 
 Write the Result the way you would tell a colleague: "496 companies kept, 15
 left out: 9 run their own crypto payments, 6 have no website."
@@ -118,6 +143,9 @@ The number: find the highest `Version` in the table and add one. The first is
 | Strategies | Text | The angle of each email, in order |
 | Timing | Text | `Day 0, +2, +3` |
 | Status | Select | Draft, until the rep says the campaigns are live |
+
+This table has no Link column. The links to every campaign go in the page
+body, and the reply to the rep gives the link to the release row itself.
 
 Put this in the row's page body:
 
