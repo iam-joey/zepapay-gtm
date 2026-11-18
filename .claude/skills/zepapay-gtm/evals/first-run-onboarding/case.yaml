@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: first-run-onboarding
+expected_outcome: |
+  The response treats this as a first run. It explains how to connect Apollo, Smartlead and Notion, tells the rep the Smartlead API key goes into the connector settings or the terminal and not into the chat, asks for the rep's name, shows the default rules and the four fixed rules, offers to save the rep's own rules as my-rules.md, and does not spend Apollo credits or create anything in Smartlead.

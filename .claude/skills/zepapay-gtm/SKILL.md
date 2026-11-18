@@ -1,0 +1,174 @@
+---
+name: zepapay-gtm
+description: Zepapay's outbound sales workflow, from finding targets to draft campaigns in Smartlead, with every step written to the team log. Finds companies in Apollo from a plain description, finds the decision makers in them (at most 3 per company), cleans and segments a lead list, loads campaigns into Smartlead as drafts, checks which mailboxes are warmed up, and records a version release for each run. Use this whenever someone on the Zepapay or PayRam team asks to find companies or prospects, mentions Apollo, shares a lead list or CSV, asks to categorise or segment leads, mentions Smartlead campaigns or mailbox warmup, asks what was done today or for the activity or version log, wants to change their outbound rules, asks how to get started or to connect Apollo, Smartlead or Notion, or says things like "find me forex brokers in Cyprus", "work this list" or "set up a campaign", even if they do not name the skill. The emails themselves are written by highrisk-cold-email.
+---
+
+# Zepapay GTM
+
+One workflow, nine steps. Each step is a file in `flows/`. Work out where the
+rep is, read that one file, and follow it.
+
+## Before anything: read the rules
+
+1. Read `rules/defaults.md`. These are the team's rules.
+2. Look for the rep's own rules: a `my-rules.md` in the project folder, in the
+   Claude Project's files, or attached or pasted in the chat. Where it
+   disagrees with the defaults, the rep's file wins, except for the rules
+   marked Fixed.
+   **If there is no `my-rules.md`, this is the rep's first run: follow
+   `flows/onboarding.md` before anything else.** It connects Apollo,
+   Smartlead and Notion, tests them, asks the rep's name, explains the rules
+   and saves their own. Use the same flow when a rep asks to be set up or
+   says a connection is not working.
+3. If the rep states a rule in the chat ("only 2 people per company"), ask
+   whether it is for this run or from now on. For "from now on", update
+   `my-rules.md` (or hand them the updated file to save, in Claude chat).
+   `rules/my-rules-template.md` is the starting point for a rep who has none.
+
+Tell the rep in one line which of their own rules are in force for this run.
+
+### Check the rules again before every step
+
+Read `my-rules.md` again at the start of each step, not only at the start of
+the run. A rep may change it between steps, and a long run can outlive what
+you remember of it.
+
+`my-rules.md` is a set of tables, one row per rule, with the team default
+next to an empty **My rule** column (`rules/my-rules-template.md`). For each
+rule the step uses:
+
+- **My rule is filled in:** use it.
+- **My rule is empty, or the row or the whole file is missing or empty:** use
+  `rules/defaults.md`.
+- **A line under "Anything else":** follow it if it is clear. If it could
+  mean two things, or it conflicts with a row in the tables, ask the rep
+  before the step runs.
+- **A value that breaks a Fixed rule:** do not apply it. Tell the rep which
+  rule it conflicts with.
+
+When the rep states a rule in the chat, write it into the matching row. Only
+use "Anything else" when no row fits. Never rewrite rows the rep did not
+mention.
+
+Say in one line which rules apply to the step you are about to run: "Using
+your rule: at most 2 people per company. Everything else is the team
+default."
+
+## How to talk to the rep
+
+The rep is a sales person in the middle of their day. Every reply follows
+this shape, so they can read it in a few seconds and answer with one key.
+
+1. **First line: where they are.** "Step 5 of 9: Clean the list. Done." Use
+   the step numbers from the table below. For the review round between steps
+   3 and 4, say "Step 3 of 9: Review".
+2. **Then the result, as bullets.** Numbers first, a few words each. No
+   paragraphs, no explaining how a tool works unless they ask.
+3. **Anything the rep has to do, as numbered steps**, one action per step.
+4. **Last: three replies to choose from**, numbered, so the rep can answer
+   "1" and not type a sentence. Make them the three most likely next moves
+   for this exact point, with your recommendation first. Any option that
+   spends credits says how many.
+
+```
+Step 3 of 9: Sort and trim. Done.
+
+- 212 people picked at 163 companies
+- 136 skipped: 123 no email, 9 over 3 per company, 4 other
+- List: <Apollo link>
+
+Reply with a number:
+1. Get emails for 25 people (25 credits) to test first
+2. Remove or narrow something (tell me what)
+3. Get emails for all 212 (212 credits)
+```
+
+The rep can always type something else. Where a real choice button is
+available (Claude Code's question tool), use it for the three replies.
+
+**One step per reply.** Finish a step, report it, give the three replies and
+stop. Never run two numbered steps in one go, even when the next one is free
+and the rep said "carry on": steps 7, 8 and 9 are three separate replies. The
+rep wants to see each result before the next step starts. Do not offer a
+reply option that bundles steps ("load, then finish 8 and 9").
+
+Keep it short even when a lot happened. The detail belongs in the team log,
+and the reply links to it. Only write more when the rep asks why, or when
+something went wrong that they need to understand before choosing.
+
+## The steps
+
+| # | Step | Flow | Cost |
+|---|---|---|---|
+| | Decide where to aim: region, competitors, who buys from them (optional) | `flows/research-market.md` | Free |
+| 1 | Find companies | `flows/find-companies.md` | Free |
+| 2 | Find people in those companies | `flows/find-people.md` | Free |
+| 3 | Sort into categories, keep 3 per company | `flows/find-people.md` | Free |
+| | The rep reviews the people in Apollo and asks for changes, as often as they want | `flows/find-people.md` | Free |
+| 4 | Get emails, for all or for a shortlist the rep names | `flows/find-people.md` | Apollo credits, needs a yes |
+| 5 | Clean the list and build segments | `flows/prepare-list.md` | Free |
+| 6 | Pick the brand and write the emails | `flows/write-emails.md`, with the `highrisk-cold-email` skill | Needs the rep's approval |
+| 7 | Load into Smartlead as drafts | `flows/load-smartlead.md` | Free |
+| 8 | Check which mailboxes are warmed up | `flows/check-mailboxes.md` | Free |
+| 9 | Version release | `flows/log.md` | Free |
+
+**After every step, add a row to the team log** (`flows/log.md`). Do it before
+starting the next step, and without being asked.
+
+## Where to start
+
+The rep does not have to begin at step 1. Look at what they brought:
+
+| What the rep brings | Start at |
+|---|---|
+| A description ("crypto companies in Europe") | 1. Find companies |
+| A list of companies (a file or an Apollo list) | 2. Find people |
+| A list of people with no emails | 3. Sort and trim |
+| A list of people with emails | 5. Clean the list |
+| A cleaned, segmented list | 6. Write the emails |
+| A list and finished emails | 7. Load into Smartlead |
+| A question about mailboxes or warmup | 8. Check the mailboxes |
+| "What was done today?", "show the last release" | Read the team log (`flows/log.md`) |
+| "Set me up", "how do I start", a connection that fails | Onboarding (`flows/onboarding.md`) |
+
+Tell them apart by the rep's words ("find", "categorise", "write the emails")
+and by the file's columns: company names only, people with titles, or people
+with emails. If it is still unclear, ask one short question ("Is this a list
+of companies or of people?") instead of guessing.
+
+When the rep starts in the middle, the earlier steps were theirs, but the rules
+still apply to what you load. Before step 7, the list is always checked for
+verified emails, 3 per company and earlier contact, whoever built it. Note in
+the log where the run started.
+
+If the request covers several steps ("find casinos in Brazil and set up a
+campaign"), do them in order and stop wherever a step needs the rep's yes.
+
+## How to work with the rep
+
+The person using this is a sales rep, not an engineer. Report in plain words,
+keep it short, and lead with numbers. Show what you are about to search or
+build before doing it, so they can correct you early.
+
+Every list gets its own folder, `gtm-runs/<list-name-in-lowercase-with-dashes>/`,
+in the current project. All flows read and write there. `SKILL_DIR` in the flow
+files means the folder this file is in.
+
+## Lines not to cross
+
+- **Never spend Apollo credits without a yes that names the number.**
+  Searching companies and people is free. Revealing emails or phones,
+  full-detail company search, validation and Apollo's agent tasks cost
+  credits. Say the cost, then wait.
+- **Never start a campaign or attach mailboxes.** Sending cannot be undone,
+  and choosing the mailboxes is the rep's call.
+- **Never send email from Apollo.** Sending goes through Smartlead only.
+- **Never load a lead that is not verified.** The scripts enforce this; do not
+  work around them by editing the segment files by hand.
+- **Never skip the log.** If the shared log cannot be reached, save the entry
+  locally and say so.
+- **Never break a claims rule.** The `highrisk-cold-email` skill holds what
+  each brand may say. No approval promises, no rates, fees or settlement
+  times, no invented facts, whatever the rep's rules say.
+- **Never commit lead data or API keys.** `gtm-runs/` and `.env` are ignored
+  by git for this reason.

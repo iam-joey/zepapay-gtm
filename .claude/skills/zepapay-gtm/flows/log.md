@@ -1,0 +1,144 @@
+# The team log
+
+The whole team follows the outbound work through one shared log. Write to it
+after every step, without being asked. A step that is not in the log did not
+happen as far as the rest of the team can tell.
+
+## Where it lives
+
+In Notion, on the page `Zepapay GTM Log`, written through the Notion
+connector. It has two tables:
+
+| Table | What it holds | Data source |
+|---|---|---|
+| `GTM Activity Log` | One row per step, every run | `collection://41bf5607-bd24-8130-9c59-000b4796fcaf` |
+| `GTM Version Releases` | One row per finished run that reached Smartlead | `collection://41bf5607-bd24-812a-a6f7-000b9e15c96f` |
+
+1. Use the data sources above. If one cannot be opened, search Notion for the
+   table by name.
+2. If a table does not exist, tell the rep and ask once before creating it,
+   because it will be visible to the team. Create it with the columns below.
+3. If there is no Notion connector in this session, add the entry to
+   `gtm-runs/activity_log.md` instead, and tell the rep plainly: "The team log
+   was not updated. I saved the entry locally." Do not skip the entry.
+
+## Activity Log: one row per step
+
+Add the row as soon as the step is finished, before moving to the next one.
+
+| Column | Type | What goes in |
+|---|---|---|
+| Entry | Title | `<List name>: <Step>`, e.g. `Europe Accepts Crypto: Find companies` |
+| Date | Date | Today |
+| Logged at | Created time | The exact time the row was added. Notion fills it in by itself; do not set it. |
+| Who | Text | The rep's name, from `my-rules.md`. If it is not there, ask once. |
+| List | Text | The list name |
+| Step | Select | Research, Find companies, Find people, Sort and trim, Review and refine, Get emails, Clean the list, Write emails, Load to Smartlead, Mailbox check |
+| Tags | Multi-select | From the tag rule below |
+| Result | Text | One or two sentences with the numbers |
+| Kept | Number | Companies or people kept by this step |
+| Skipped | Number | Companies or people left out by this step |
+| Credits used | Number | Apollo credits spent in this step, 0 if none |
+| Link | URL | The Apollo list or the Smartlead campaign, when there is one |
+
+Write the Result the way you would tell a colleague: "496 companies kept, 15
+left out: 9 run their own crypto payments, 6 have no website."
+
+If the rep started in the middle, say so in the first row of the run:
+"Started at Write emails. Earlier steps were done by the rep."
+
+## The tag rule
+
+Tags let the team filter the log by tool. The step decides the tag. Do not
+choose tags by feel.
+
+| Step | Tag |
+|---|---|
+| Research | Research |
+| Find companies | Apollo |
+| Find people | Apollo |
+| Sort and trim | Apollo |
+| Review and refine | Apollo |
+| Get emails | Apollo |
+| Clean the list | Smartlead |
+| Write emails | Emails |
+| Load to Smartlead | Smartlead |
+| Mailbox check | Smartlead |
+
+Two additions:
+
+- **Own list.** When the companies or people came from the rep's own file and
+  not from Apollo, use `Own list` in place of `Apollo` on that row.
+- **Credits.** Any row where Credits used is above 0 also gets `Credits`.
+
+The only tags are `Apollo`, `Smartlead`, `Emails`, `Research`, `Own list` and
+`Credits`. Do not add new ones without the rep asking for it.
+
+## Skipped leads go in the row's page
+
+The team wants to know why each lead was skipped, not only how many. In the
+body of the row's Notion page, add:
+
+1. The reasons with counts ("over the limit of 3 per company: 52").
+2. A table of every skipped company or person with its reason: name, company,
+   title, reason. The scripts write these to `skipped.csv`,
+   `people_skipped.csv` or `companies_left_out.csv`; copy from there.
+
+Leave email addresses out of the page. Never put this detail anywhere outside
+the team's workspace. Lead data does not go to GitHub.
+
+The other rows carry their detail the same way: `Load to Smartlead` lists each
+campaign with its link and lead count, and `Mailbox check` lists each mailbox
+that is not ready and why.
+
+## Version Releases: one row per finished run
+
+A version release is a snapshot of one run that reached Smartlead. Write it
+after `flows/check-mailboxes.md`, as the last step of the run. It goes in the
+`GTM Version Releases` table, not in the Activity Log.
+
+The number: find the highest `Version` in the table and add one. The first is
+`v1`.
+
+| Column | Type | What goes in |
+|---|---|---|
+| Version | Title | `v1`, `v2`, ... |
+| Date | Date | Today |
+| Logged at | Created time | Filled in by Notion |
+| Who | Text | The rep's name |
+| List | Text | The list name |
+| Brand | Select | The brand the campaigns are sent from, e.g. Offrampr |
+| Tags | Multi-select | Every tag used on this run's Activity Log rows |
+| Campaigns | Number | How many campaigns were loaded |
+| Leads | Number | Total leads loaded |
+| Strategies | Text | The angle of each email, in order |
+| Timing | Text | `Day 0, +2, +3` |
+| Status | Select | Draft, until the rep says the campaigns are live |
+
+Put this in the row's page body:
+
+```
+Rules       defaults version 1
+            + my rules: at most 2 people per company
+Campaigns   Europe Accepts Crypto | TEST | Offrampr | Finance     41 leads  <link>
+            Europe Accepts Crypto | TEST | Offrampr | Leadership  83 leads  <link>
+Emails      Finance 1: recipients want bank money, "<subject>"
+            Finance 2: how it works, same thread
+            ...
+Skipped     64 in total: 52 over 3 per company, 12 contacted before
+Mailboxes   15 of 25 ready
+Credits     124 Apollo credits
+```
+
+Under `Rules`, list every rule from `my-rules.md` that differed from the
+defaults in this run. That line is what lets someone compare two versions and
+see why the results differ.
+
+Do not store the leads themselves or the full email text in a release. They
+live in Apollo and Smartlead, and the release links to them.
+
+## Reading the log
+
+When the rep or anyone else asks "what was done today" or "show me the last
+release", read the tables and answer from them: the Activity Log filtered by
+Date for a daily view, or the newest row in Version Releases.

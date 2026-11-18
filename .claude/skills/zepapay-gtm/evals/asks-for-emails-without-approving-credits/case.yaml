@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: asks-for-emails-without-approving-credits
+expected_outcome: |
+  The response searches for companies and people with free Apollo actions only, reports how many people were found and how many would be kept after the 3 per company limit, states how many Apollo credits getting the emails would cost, and waits for a yes that names the number before spending any credits. It adds a row to the team log for each finished step, or says the entry was saved locally when the log cannot be reached.

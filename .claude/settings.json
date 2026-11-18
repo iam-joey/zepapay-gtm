@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "highrisk-cold-email": {
+      "source": {
+        "source": "git",
+        "url": "git@github.com:knivef/highrisk-cold-email.git"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "highrisk-cold-email@highrisk-cold-email": true
+  }
+}

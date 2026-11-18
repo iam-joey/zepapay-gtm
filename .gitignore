@@ -1,0 +1,22 @@
+# Lead data is personal data. It stays on the machine, never in git.
+gtm-runs/
+*.csv
+
+# Secrets
+.env
+.env.*
+.mcp.local.json
+
+# Noise
+__pycache__/
+*.pyc
+.DS_Store
+
+# Old versions kept locally, not part of the skill
+_archive/
+
+# Skill test runs can hold lead data
+skill-tests/
+
+# Each rep's own rules hold their name and stay on their machine
+my-rules.md

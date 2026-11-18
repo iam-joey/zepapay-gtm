@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: starts-in-the-middle-with-people-list
+expected_outcome: |
+  The response recognises a list of people with emails and starts at the clean-the-list step, not at finding companies or people. It asks for the file if none was given, says the list will be checked for verified emails, earlier contact and at most 3 people per company, and does not spend Apollo credits or load anything into Smartlead.
