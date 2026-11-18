@@ -43,7 +43,7 @@ Add the row as soon as the step is finished, before moving to the next one.
 | Kept | Number | Companies or people kept by this step |
 | Skipped | Number | Companies or people left out by this step |
 | Credits used | Number | Apollo credits spent in this step, 0 if none |
-| Link | URL | The Apollo list or the Smartlead campaign, when there is one |
+| Link | URL | Required on every row. The Apollo list, the Smartlead campaign, or for `Research` the source page. If the step has not made a link yet, make it first (save the list in Apollo), then write the row. |
 
 Write the Result the way you would tell a colleague: "496 companies kept, 15
 left out: 9 run their own crypto payments, 6 have no website."

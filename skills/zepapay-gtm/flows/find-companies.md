@@ -63,9 +63,18 @@ Then ask what they want changed. Expect one or two rounds of tightening
 keywords before the list is good.
 
 Save every company you leave out to `gtm-runs/<list>/companies_left_out.csv`
-with a `reason` column. When the rep is happy with the list, log it
-(`flows/log.md`, step `Find companies`), with the left-out companies and their
-reasons in the row's page.
+with a `reason` column.
+
+When the rep is happy with the list, do these two things in this order:
+
+1. Save the list in Apollo (step 5 below). This is not optional: the log row
+   needs a link the team can open.
+2. Log it (`flows/log.md`, step `Find companies`) with the Apollo list's
+   `app_url` in the `Link` column, and the left-out companies and their
+   reasons in the row's page.
+
+Never write the `Find companies` row without the link. Give the rep the same
+link in the reply.
 
 ## 4. Optional: full details, 1 credit per 100 companies
 
@@ -80,12 +89,12 @@ companies that do not belong, the same way as step 2 of
 `flows/prepare-list.md`, and save the industry, size and keywords into
 `companies_found.csv`.
 
-## 5. Optional: save the list in Apollo
+## 5. Save the list in Apollo, free, every run
 
-When the rep asks for the companies to be in Apollo itself, create an account
-list. This is free, but accounts created in Apollo cannot be removed
-afterwards, so first take out the companies that do not belong and tell the rep
-how many you left out and why.
+Create an account list once the rep is happy with the companies. It costs no
+credits. Accounts created in Apollo cannot be removed afterwards, so do it
+after the rep's changes, not before: first take out the companies that do not
+belong and tell the rep how many you left out and why.
 
 1. Check `apollo_labels_index` that no account list with the same name exists.
 2. Create the accounts with `apollo_accounts_bulk_create`: name and domain
