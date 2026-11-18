@@ -11,8 +11,9 @@ in the chat.
 The rep is a sales person, not an engineer. Walk them through one thing at a
 time, in plain words, and test each connection yourself so they do not have to
 guess whether it worked. If they came with a task ("find forex brokers in
-Cyprus"), set up only what that task needs now, do the task, and offer the
-rest afterwards.
+Cyprus"), finish the whole setup first and then do the task. No step runs
+until Notion, Apollo, Smartlead and the email skill are all in place
+(`SKILL.md`, "Before step 1").
 
 ## 0. Make one home for the work
 

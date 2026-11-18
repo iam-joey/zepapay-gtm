@@ -54,6 +54,33 @@ Say in one line which rules apply to the step you are about to run: "Using
 your rule: at most 2 people per company. Everything else is the team
 default."
 
+## Before step 1: check that everything is in place
+
+Do this at the start of every run, before any step, whichever step the rep
+starts at. Each check is one free, read-only call. Nothing starts until all
+five pass.
+
+| # | Check | How | If it fails |
+|---|---|---|---|
+| 1 | The rep can open the team log in Notion | Open the `GTM Activity Log` table (`flows/log.md` has its address) | **Stop.** No step may run without the log. Tell the rep to connect Notion, or to ask the page's owner to share `Zepapay GTM Log` with them |
+| 2 | Apollo is connected | Read the credit balance | Stop. `flows/onboarding.md`, "Apollo" |
+| 3 | Smartlead is connected | List the campaigns | Stop. `flows/onboarding.md`, "Smartlead" |
+| 4 | The email skill is installed | `highrisk-cold-email` is in the list of skills | Stop. `flows/onboarding.md`, "The email skill" |
+| 5 | The rep's rules exist | `my-rules.md` is there | Run `flows/onboarding.md` |
+
+Report it as five short lines with a tick or a cross each, then the fix for
+anything that failed, as numbered steps. Do not start "the parts that work"
+while something is missing, and do not offer to: a run that cannot be logged,
+or that stops halfway at a missing connection, is worse than a run that
+starts ten minutes later.
+
+The Notion check is the strictest. Being connected to Notion is not enough:
+the rep's own account must be able to open the log tables. If the tables do
+not open, nothing runs, not even a free search.
+
+If the rep only asks a question that touches nothing ("what are the default
+rules?"), answer it without the checks.
+
 ## How to talk to the rep
 
 The rep is a sales person in the middle of their day. Every reply follows

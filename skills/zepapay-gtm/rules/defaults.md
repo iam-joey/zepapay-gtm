@@ -1,6 +1,6 @@
 # Default rules
 
-Rules version: 5 (2026-11-18)
+Rules version: 6 (2026-11-18)
 
 These rules apply to every run. The rep can change any of them in their own
 `my-rules.md`; where the two files disagree, `my-rules.md` wins. Four rules
@@ -152,6 +152,10 @@ After every step, add a row to the shared team log. After every load into
 Smartlead, add a version release. See `flows/log.md`. The rep cannot switch
 this off: the log is how the rest of the team sees what was done.
 
+- **Nothing runs without the log.** Before any step, check that the rep's
+  own Notion account can open the log tables. If it cannot, stop and tell
+  them how to get access. The same check covers Apollo, Smartlead, the email
+  skill and the rep's rules: everything is in place before step 1 starts.
 - Shared log: Notion, the page `Zepapay GTM Log`, with two tables:
   `GTM Activity Log` (one row per step) and `GTM Version Releases` (one row
   per finished run).
@@ -190,6 +194,7 @@ three separate replies.
 | 3 | 2026-11-18 | The email skill is required for every email. Skipped leads are always logged with their reason, and every log row carries a link. |
 | 4 | 2026-11-18 | Reply format added: step name first, bullets, numbered actions, three replies to choose from. |
 | 5 | 2026-11-18 | One step per reply. Credits need an explicit Allow each time. The mailbox step shows every mailbox, suggests which to use per campaign and rates the daily load. |
+| 6 | 2026-11-18 | Before any step, check Notion log access, Apollo, Smartlead, the email skill and the rep's rules. Nothing runs until all are in place. |
 
 When you change a rule in this file, raise the version number at the top and
 add a line here. Every version release in the log records which rules version

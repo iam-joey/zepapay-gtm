@@ -18,9 +18,13 @@ connector. It has two tables:
    table by name.
 2. If a table does not exist, tell the rep and ask once before creating it,
    because it will be visible to the team. Create it with the columns below.
-3. If there is no Notion connector in this session, add the entry to
-   `gtm-runs/activity_log.md` instead, and tell the rep plainly: "The team log
-   was not updated. I saved the entry locally." Do not skip the entry.
+3. Access to the log is checked before any step starts (`SKILL.md`, "Before
+   step 1"). If the rep cannot open these tables, no step runs.
+4. If Notion stops working in the middle of a run, save the entry for the
+   step that just finished to `gtm-runs/activity_log.md`, tell the rep
+   plainly ("The team log was not updated. I saved the entry locally."), and
+   stop the run there. Do not start the next step until the log works again;
+   then copy the saved entry into Notion first.
 
 ## Activity Log: one row per step
 
