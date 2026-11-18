@@ -1,0 +1,8 @@
+{
+  "name": "zepapay-gtm",
+  "version": "1.0.0",
+  "description": "Zepapay's outbound workflow: find companies and decision makers in Apollo, clean and segment the list, write the emails with highrisk-cold-email, load draft campaigns into Smartlead, check mailboxes and log every step to Notion.",
+  "author": { "name": "iam-joey" },
+  "keywords": ["outbound", "sales", "apollo", "smartlead", "cold-email"],
+  "dependencies": ["highrisk-cold-email"]
+}

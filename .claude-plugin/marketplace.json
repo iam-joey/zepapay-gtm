@@ -1,0 +1,19 @@
+{
+  "name": "zepapay-gtm",
+  "owner": { "name": "iam-joey" },
+  "metadata": {
+    "description": "Zepapay's outbound sales workflow and the email skill it depends on."
+  },
+  "plugins": [
+    {
+      "name": "zepapay-gtm",
+      "source": "./",
+      "description": "The outbound workflow, from finding companies to draft campaigns in Smartlead. Installs highrisk-cold-email with it."
+    },
+    {
+      "name": "highrisk-cold-email",
+      "source": { "source": "url", "url": "git@github.com:knivef/highrisk-cold-email.git" },
+      "description": "The sales team's cold email skill: brands, claims rules, writing style. Lives in its own repo."
+    }
+  ]
+}

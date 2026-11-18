@@ -7,7 +7,7 @@ picks the brand, says how many emails and when, and puts the result into
 `campaigns.json` so it can be loaded into Smartlead.
 
 If `highrisk-cold-email` is not available in this session, stop and tell the
-rep how to add it (README, step 5). Do not write the emails without it: its
+rep how to add it (`flows/onboarding.md`, "The email skill"). Do not write the emails without it: its
 claims rules are what keep a brand out of trouble with its banking partners.
 
 ## What wins when the two disagree

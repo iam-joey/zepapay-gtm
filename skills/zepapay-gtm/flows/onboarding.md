@@ -20,11 +20,11 @@ Everything the rep does should live in one place, so their rules and their
 lists are there in every session. Check this first, because the rest of the
 setup is saved into it.
 
-- **Claude Code or the desktop app's Code tab:** the home is a folder. It
-  should be the cloned `zepapay-gtm` repo, because that folder carries the
-  skill, the Apollo connection and the email skill. If the rep is in some
-  other folder, tell them to open the repo folder and start there. Their
-  `my-rules.md` and their `gtm-runs/` lists are saved in it.
+- **Claude Code or the desktop app's Code tab:** the home is a folder. Ask
+  the rep to make one for outbound work (for example `outbound`) and to open
+  Claude in it every time. Their `my-rules.md`, their `.env` and their
+  `gtm-runs/` lists are saved in it. The plugin itself is installed once and
+  works in any folder.
 - **Claude chat:** the home is a Claude Project. Ask them to create one (for
   example "Outbound") and to start every outbound chat inside it. Their
   `my-rules.md` goes into the Project's files.
@@ -82,8 +82,10 @@ No API key. The rep signs in with their Notion account.
 
 Step 6 uses the `highrisk-cold-email` skill.
 
-- **Claude Code:** it installs itself when the project folder is opened. The
-  repo is private, so the rep's GitHub account needs access to it.
+- **Claude Code:** it is installed together with this plugin, as a
+  dependency, so there is nothing to do. If it is missing, the rep's GitHub
+  account probably has no access to `knivef/highrisk-cold-email`; once it
+  does, running the install command from the README again brings it in.
 - **Claude chat:** upload `highrisk-cold-email.skill` (from that repo's `dist`
   folder) under Settings > Skills.
 
