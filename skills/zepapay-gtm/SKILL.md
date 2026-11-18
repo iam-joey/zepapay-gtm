@@ -113,6 +113,22 @@ Reply with a number:
 The rep can always type something else. Where a real choice button is
 available (Claude Code's question tool), use it for the three replies.
 
+**Show lists as a visual, with the link.** When a step produces a list
+(companies, people, leads per campaign, email drafts, mailboxes), show it so
+the rep can check it here and does not have to open Apollo or Smartlead.
+
+- If a visual tool is available (the widget or artifact tool in the Claude
+  app), render the list as a clean table there: sortable columns, a count in
+  the title, the rows the rep needs to judge (up to about 50; say how many
+  more there are). Do not paste a long plain-text table when a visual tool
+  exists.
+- If none is available (a plain terminal), use a short markdown table of the
+  top rows.
+- The link is always there too, in the reply itself: the Apollo list, the
+  Smartlead campaign or the Notion row. A visual never replaces the link.
+- Never show email addresses of leads in a visual that can be shared; show
+  name, title, company and status.
+
 **One step per reply.** Finish a step, report it, give the three replies and
 stop. Never run two numbered steps in one go, even when the next one is free
 and the rep said "carry on": steps 7, 8 and 9 are three separate replies. The

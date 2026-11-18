@@ -1,6 +1,6 @@
 # Default rules
 
-Rules version: 6 (2026-11-18)
+Rules version: 7 (2026-11-18)
 
 These rules apply to every run. The rep can change any of them in their own
 `my-rules.md`; where the two files disagree, `my-rules.md` wins. Four rules
@@ -176,6 +176,12 @@ Every reply to the rep is short and has the same shape:
 - It ends with three numbered replies the rep can choose from, the
   recommended one first. An option that spends credits says how many.
 
+- A list (companies, people, campaigns, drafts, mailboxes) is shown as a
+  visual table when the app can draw one, so the rep does not have to open
+  Apollo or Smartlead to check it. In a plain terminal, a short table.
+- The link to the Apollo list, Smartlead campaign or Notion row is always in
+  the reply as well. This is a must, with or without a visual.
+
 The detail goes in the team log, not in the chat. `SKILL.md` has an example.
 
 ## 12. One step at a time
@@ -195,6 +201,7 @@ three separate replies.
 | 4 | 2026-11-18 | Reply format added: step name first, bullets, numbered actions, three replies to choose from. |
 | 5 | 2026-11-18 | One step per reply. Credits need an explicit Allow each time. The mailbox step shows every mailbox, suggests which to use per campaign and rates the daily load. |
 | 6 | 2026-11-18 | Before any step, check Notion log access, Apollo, Smartlead, the email skill and the rep's rules. Nothing runs until all are in place. |
+| 7 | 2026-11-18 | Lists are shown as a visual table where the app can draw one, and the link is always given as well. |
 
 When you change a rule in this file, raise the version number at the top and
 add a line here. Every version release in the log records which rules version
