@@ -6,8 +6,9 @@
 
 With --push, each campaign is created in Smartlead, its emails are saved as
 the sequence, and its leads are added. Campaigns stay in DRAFTED status: this
-script never starts a campaign, attaches mailboxes or sets a schedule. A person
-does that in Smartlead after reading the copy.
+script never starts a campaign, attaches mailboxes or sets a schedule.
+smartlead_setup.py does those, each on the rep's yes; a start also needs the
+rep's own confirmation.
 
 The API key is read from the SMARTLEAD_API_KEY environment variable.
 Standard library only.
@@ -204,8 +205,9 @@ def push(loaded, key, result_path, force, allow_contacted):
             print("   No leads went in. If they are already in another campaign and the rep wants "
                   "to email them again, run again with --allow-contacted.")
 
-    print("\nAll campaigns are drafts. Nothing sends until someone attaches mailboxes, "
-          "sets a schedule and starts them in Smartlead.")
+    print("\nAll campaigns are drafts. Next: check the mailboxes, then smartlead_setup.py "
+          "attaches them, sends a test email and applies the settings. Nothing reaches a "
+          "lead until a campaign is started, and that needs the rep's own confirmation.")
 
 
 def write_preview(plan, loaded, path):

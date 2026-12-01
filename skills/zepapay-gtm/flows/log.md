@@ -37,7 +37,7 @@ Add the row as soon as the step is finished, before moving to the next one.
 | Logged at | Created time | The exact time the row was added. Notion fills it in by itself; do not set it. |
 | Who | Text | The rep's name, from `my-rules.md`. If it is not there, ask once. |
 | List | Text | The list name |
-| Step | Select | Research, Find companies, Find people, Sort and trim, Review and refine, Get emails, Clean the list, Write emails, Load to Smartlead, Mailbox check |
+| Step | Select | Research, Find companies, Find people, Sort and trim, Review and refine, Get emails, Clean the list, Write emails, Load to Smartlead, Mailbox check, Attach mailboxes, Test email, Campaign settings, Start campaign |
 | Tags | Multi-select | From the tag rule below |
 | Result | Text | One or two sentences with the numbers |
 | Kept | Number | Companies or people kept by this step |
@@ -49,7 +49,7 @@ Add the row as soon as the step is finished, before moving to the next one.
 
 | Step | Link |
 |---|---|
-| Research | The Apollo list if one was made, otherwise the main source page |
+| Research | The Apollo list if one was made, otherwise the main source page. For brand research, the brand's website. |
 | Find companies | The Apollo company list |
 | Find people | The `People Found` Apollo list |
 | Sort and trim | The `Decision Makers` Apollo list |
@@ -59,6 +59,10 @@ Add the row as soon as the step is finished, before moving to the next one.
 | Write emails | The `With Emails` Apollo list |
 | Load to Smartlead | The first campaign in Smartlead. Every campaign's link goes in the row's page. |
 | Mailbox check | Smartlead's email accounts page, `https://app.smartlead.ai/app/email-accounts` |
+| Attach mailboxes | The first campaign in Smartlead. Every campaign's link goes in the row's page. |
+| Test email | The first campaign in Smartlead |
+| Campaign settings | The first campaign in Smartlead |
+| Start campaign | The first campaign in Smartlead. Every started campaign's link goes in the row's page. |
 
 A Smartlead campaign link is
 `https://app.smartlead.ai/app/email-campaign/<campaign id>/analytics`.
@@ -93,6 +97,10 @@ choose tags by feel.
 | Write emails | Emails |
 | Load to Smartlead | Smartlead |
 | Mailbox check | Smartlead |
+| Attach mailboxes | Smartlead |
+| Test email | Smartlead |
+| Campaign settings | Smartlead |
+| Start campaign | Smartlead |
 
 Two additions:
 
@@ -118,13 +126,24 @@ the team's workspace. Lead data does not go to GitHub.
 
 The other rows carry their detail the same way: `Load to Smartlead` lists each
 campaign with its link and lead count, and `Mailbox check` lists each mailbox
-that is not ready and why.
+that is not ready and why. `Attach mailboxes` lists the mailboxes now on each
+campaign, `Test email` which emails were sent, whether you read them back
+from Gmail and what the rep said about them, and `Campaign settings` the
+timing and settings applied. `Start campaign` lists each campaign that was
+started, and says that the rep asked for it and confirmed the list. Leave the
+rep's own email address out of the page.
+
+`Attach mailboxes`, `Campaign settings` and `Test email` were added to the
+Step column in rules version 9, and `Start campaign` in version 10. If Notion
+refuses one because the option is not in the column yet, tell the rep and add
+the option on their yes.
 
 ## Version Releases: one row per finished run
 
 A version release is a snapshot of one run that reached Smartlead. Write it
-after `flows/check-mailboxes.md`, as the last step of the run. It goes in the
-`GTM Version Releases` table, not in the Activity Log.
+after the start (`flows/set-up-campaigns.md`, step 12), as the last step of
+the run. If the rep wants to start later, write it after the settings step.
+It goes in the `GTM Version Releases` table, not in the Activity Log.
 
 The number: find the highest `Version` in the table and add one. The first is
 `v1`.
@@ -142,7 +161,7 @@ The number: find the highest `Version` in the table and add one. The first is
 | Leads | Number | Total leads loaded |
 | Strategies | Text | The angle of each email, in order |
 | Timing | Text | `Day 0, +2, +3` |
-| Status | Select | Draft, until the rep says the campaigns are live |
+| Status | Select | Draft until the campaigns are started, then Live. Change it when the skill starts them in step 12, or when the rep says they started them in Smartlead. |
 
 This table has no Link column. The links to every campaign go in the page
 body, and the reply to the rep gives the link to the release row itself.
@@ -159,6 +178,10 @@ Emails      Finance 1: recipients want bank money, "<subject>"
             ...
 Skipped     64 in total: 52 over 3 per company, 12 contacted before
 Mailboxes   15 of 25 ready
+Attached    a@brand.com, b@brand.com on every campaign
+Test email  sent, read back from Gmail, the rep approved it
+Settings    Mon to Fri, 09:00 to 18:00, Europe/Berlin, 16 new leads a day
+Started     both campaigns, on the rep's confirmation
 Credits     124 Apollo credits
 ```
 

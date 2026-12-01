@@ -5,6 +5,11 @@ competitors are, and which companies already buy this kind of service. It
 comes before finding companies. Everything here is free: web search plus
 Apollo's free searches. Spend no Apollo credits in this flow.
 
+If the rep starts from a brand and does not yet know what kind of company
+buys from it, run `flows/understand-brand.md` first. This flow is for
+choosing the region and finding competitors' customers once the kind of
+company is known.
+
 ## 1. Compare regions with numbers
 
 When the rep asks "should we do Switzerland or somewhere else", do not answer

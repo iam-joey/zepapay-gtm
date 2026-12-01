@@ -8,7 +8,7 @@
     {
       "name": "zepapay-gtm",
       "source": "./",
-      "description": "The outbound workflow, from finding companies to draft campaigns in Smartlead. Installs highrisk-cold-email with it."
+      "description": "The outbound workflow, from finding companies to tested Smartlead campaigns, started when the rep asks and confirms. Installs highrisk-cold-email with it."
     },
     {
       "name": "highrisk-cold-email",

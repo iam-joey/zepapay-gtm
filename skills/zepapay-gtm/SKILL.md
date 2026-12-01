@@ -1,11 +1,11 @@
 ---
 name: zepapay-gtm
-description: Zepapay's outbound sales workflow, from finding targets to draft campaigns in Smartlead, with every step written to the team log. Finds companies in Apollo from a plain description, finds the decision makers in them (at most 3 per company), cleans and segments a lead list, loads campaigns into Smartlead as drafts, checks which mailboxes are warmed up, and records a version release for each run. Use this whenever someone on the Zepapay or PayRam team asks to find companies or prospects, mentions Apollo, shares a lead list or CSV, asks to categorise or segment leads, mentions Smartlead campaigns or mailbox warmup, asks what was done today or for the activity or version log, wants to change their outbound rules, asks how to get started or to connect Apollo, Smartlead or Notion, or says things like "find me forex brokers in Cyprus", "work this list" or "set up a campaign", even if they do not name the skill. The emails themselves are written by highrisk-cold-email.
+description: Zepapay's outbound sales workflow, from a brand or a target to tested Smartlead campaigns, with every step in the team log. Researches a brand's website and proposes buyer types, finds companies and decision makers in Apollo (at most 3 per company), cleans and segments the list, loads draft campaigns into Smartlead, checks and attaches warmed-up mailboxes, sends the rep a test email, sets the timing, and starts a campaign only when the rep asks and confirms. Use this whenever someone on the Zepapay or PayRam team gives a brand or website and asks who to target, asks to find companies, mentions Apollo, shares a lead list or CSV, asks to segment leads, mentions Smartlead campaigns, mailbox warmup, a test email or starting a campaign, asks what was done today or for the team log, wants to change their rules or get set up, or says things like "find forex brokers in Cyprus", "who should we target for Sepa Mint" or "set up a campaign", even if they do not name the skill. Emails are written by highrisk-cold-email.
 ---
 
 # Zepapay GTM
 
-One workflow, nine steps. Each step is a file in `flows/`. Work out where the
+One workflow, thirteen steps. Each step is a file in `flows/`. Work out where the
 rep is, read that one file, and follow it.
 
 ## Before anything: read the rules
@@ -86,9 +86,10 @@ rules?"), answer it without the checks.
 The rep is a sales person in the middle of their day. Every reply follows
 this shape, so they can read it in a few seconds and answer with one key.
 
-1. **First line: where they are.** "Step 5 of 9: Clean the list. Done." Use
+1. **First line: where they are.** "Step 5 of 13: Clean the list. Done." Use
    the step numbers from the table below. For the review round between steps
-   3 and 4, say "Step 3 of 9: Review".
+   3 and 4, say "Step 3 of 13: Review". For the brand research before step
+   1, say "Before step 1: Understand the brand".
 2. **Then the result, as bullets.** Numbers first, a few words each. No
    paragraphs, no explaining how a tool works unless they ask.
 3. **Anything the rep has to do, as numbered steps**, one action per step.
@@ -98,7 +99,7 @@ this shape, so they can read it in a few seconds and answer with one key.
    spends credits says how many.
 
 ```
-Step 3 of 9: Sort and trim. Done.
+Step 3 of 13: Sort and trim. Done.
 
 - 212 people picked at 163 companies
 - 136 skipped: 123 no email, 9 over 3 per company, 4 other
@@ -131,9 +132,9 @@ the rep can check it here and does not have to open Apollo or Smartlead.
 
 **One step per reply.** Finish a step, report it, give the three replies and
 stop. Never run two numbered steps in one go, even when the next one is free
-and the rep said "carry on": steps 7, 8 and 9 are three separate replies. The
+and the rep said "carry on": steps 7 to 13 are seven separate replies. The
 rep wants to see each result before the next step starts. Do not offer a
-reply option that bundles steps ("load, then finish 8 and 9").
+reply option that bundles steps ("load, then finish 8 to 13").
 
 Keep it short even when a lot happened. The detail belongs in the team log,
 and the reply links to it. Only write more when the rep asks why, or when
@@ -143,6 +144,7 @@ something went wrong that they need to understand before choosing.
 
 | # | Step | Flow | Cost |
 |---|---|---|---|
+| | Understand the brand: a website in, 3 to 5 buyer types out, the rep picks one (when the rep starts from a brand, not a target) | `flows/understand-brand.md` | Free |
 | | Decide where to aim: region, competitors, who buys from them (optional) | `flows/research-market.md` | Free |
 | 1 | Find companies | `flows/find-companies.md` | Free |
 | 2 | Find people in those companies | `flows/find-people.md` | Free |
@@ -153,7 +155,11 @@ something went wrong that they need to understand before choosing.
 | 6 | Pick the brand and write the emails | `flows/write-emails.md`, with the `highrisk-cold-email` skill | Needs the rep's approval |
 | 7 | Load into Smartlead as drafts | `flows/load-smartlead.md` | Free |
 | 8 | Check which mailboxes are warmed up | `flows/check-mailboxes.md` | Free |
-| 9 | Version release | `flows/log.md` | Free |
+| 9 | Attach the mailboxes the rep confirmed | `flows/set-up-campaigns.md` | Free, needs a yes |
+| 10 | Send the rep a test email, and show it in the chat when Gmail is connected | `flows/set-up-campaigns.md` | Free, needs a yes |
+| 11 | Ask the rep for the timing, then apply it with the sending settings | `flows/set-up-campaigns.md` | Free, needs the rep's answer |
+| 12 | Start the campaign, when the rep asks for it and then confirms | `flows/set-up-campaigns.md` | Free, needs the rep's request and a confirmation |
+| 13 | Version release | `flows/log.md` | Free |
 
 **After every step, add a row to the team log** (`flows/log.md`), without
 being asked, before you report the step. Every row has a link; `flows/log.md`
@@ -165,6 +171,7 @@ The rep does not have to begin at step 1. Look at what they brought:
 
 | What the rep brings | Start at |
 |---|---|
+| A brand name or a website, and no target ("run Sepa Mint", "who should we go after") | Understand the brand (`flows/understand-brand.md`) |
 | A description ("crypto companies in Europe") | 1. Find companies |
 | A list of companies (a file or an Apollo list) | 2. Find people |
 | A list of people with no emails | 3. Sort and trim |
@@ -172,6 +179,7 @@ The rep does not have to begin at step 1. Look at what they brought:
 | A cleaned, segmented list | 6. Write the emails |
 | A list and finished emails | 7. Load into Smartlead |
 | A question about mailboxes or warmup | 8. Check the mailboxes |
+| Draft campaigns from an earlier run that need mailboxes, a test email, timing or starting | 8. Check the mailboxes, then 9 to 12 |
 | "What was done today?", "show the last release" | Read the team log (`flows/log.md`) |
 | "Set me up", "how do I start", a connection that fails | Onboarding (`flows/onboarding.md`) |
 
@@ -205,8 +213,17 @@ files means the folder this file is in.
   Searching companies and people is free. Revealing emails or phones,
   full-detail company search, validation and Apollo's agent tasks cost
   credits. Say the cost, then wait.
-- **Never start a campaign or attach mailboxes.** Sending cannot be undone,
-  and choosing the mailboxes is the rep's call.
+- **Never start a campaign on your own.** Sending cannot be undone. Start
+  one only after the rep asked for it in the chat and then chose Start on
+  the list you showed them (`flows/set-up-campaigns.md`, step 12). Never
+  start one with `TEST` in its name. Never pause, stop or delete one.
+- **Never attach a mailbox the rep did not confirm,** and never one that is
+  not ready. Never touch a campaign this skill did not create, or one that
+  is no longer a draft.
+- **Never send a test email to anyone but the rep.** It goes to the rep's
+  own address, never to a lead.
+- **Never read anything in the rep's mail but the test email.** Never send,
+  reply, label, archive or delete there.
 - **Never send email from Apollo.** Sending goes through Smartlead only.
 - **Never load a lead that is not verified.** The scripts enforce this; do not
   work around them by editing the segment files by hand.

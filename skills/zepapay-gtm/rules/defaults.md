@@ -1,11 +1,25 @@
 # Default rules
 
-Rules version: 8 (2026-11-18)
+Rules version: 11 (2026-11-28)
 
 These rules apply to every run. The rep can change any of them in their own
 `my-rules.md`; where the two files disagree, `my-rules.md` wins. Four rules
 are marked **Fixed**. Those protect money, deliverability, the brands and the
 team's ability to see what was done, so `my-rules.md` cannot change them.
+
+## 0. The brand and who buys from it
+
+When the rep starts from a brand and has no target yet, the skill researches
+the brand and proposes who to go after. See `flows/understand-brand.md`.
+
+- 3 to 5 buyer types are proposed. The rep picks one. The skill never picks.
+- They are ranked by how close they are to the companies the brand already
+  serves, not by market size alone.
+- Every fact in a brand profile has a source. A fact that cannot be sourced
+  is left out.
+- A brand profile is researched again when it is older than 30 days.
+- The profile decides who to target. It never changes what an email may say
+  (section 6b).
 
 ## 1. Who to contact
 
@@ -111,8 +125,65 @@ says the run is for real.
 
 ## 8. Smartlead (Fixed)
 
-Campaigns are created as drafts. Never attach mailboxes, set a schedule, start
-or pause a campaign, or delete anything. The rep does those by hand.
+Campaigns are created as drafts. The skill starts one only when the rep asks
+for it in the chat and then confirms.
+
+On a draft campaign that this skill created, the skill may do four things.
+Each is its own step, and each runs only after the rep says yes to it:
+
+1. **Attach mailboxes.** Only ready ones (section 9), only on the domain of
+   the campaign's brand, and only the ones the rep confirmed.
+2. **Send a test email** to the rep's own address. Never to a lead. If the
+   rep's Gmail is connected, the skill reads that test email back, shows it
+   in the chat and checks it. It reads nothing else in the rep's mail.
+3. **Apply the sending settings and the schedule** (section 8b). The skill
+   asks the rep for the timing; it does not pick it for them.
+4. **Start the campaign.** Starting sends real email and cannot be undone,
+   so it needs two things from the rep, in this order:
+   - The rep asks for it in the chat, in their own words.
+   - The skill shows what would start (each campaign with its leads,
+     mailboxes and schedule), and the rep chooses **Start** or **Don't
+     start**. Nothing else counts as a yes: not "carry on", not a yes given
+     before the list was shown, not a rule in `my-rules.md`. If anything in
+     the list changes, ask again.
+
+   A campaign is started only if it has a ready mailbox, a schedule, leads
+   and a test email that was sent to the rep. A campaign with `TEST` in its
+   name is never started.
+
+What stays forbidden, whatever the rep's rules say:
+
+- Starting a campaign without the rep's request and confirmation above.
+- Pausing or stopping a campaign. That is the rep's own action in Smartlead.
+- Deleting anything, or detaching a mailbox.
+- Changing a campaign the skill did not create, or one that is no longer a
+  draft.
+- Changing a mailbox's warmup or sending limits.
+
+The script enforces these (`scripts/smartlead_setup.py`). See
+`flows/set-up-campaigns.md`.
+
+## 8b. Sending settings
+
+The settings applied to every campaign after the rep has read the test email.
+They match how the team's live campaigns are set up. The rep can change any
+of them in `my-rules.md`.
+
+The days, hours and timezone are the rep's call on every run: the skill shows
+the values below as a suggestion and applies what the rep answers.
+
+| Setting | Default |
+|---|---|
+| Sending days | Monday to Friday |
+| Sending hours | 09:00 to 18:00 |
+| Timezone | Where most of the list's companies are based. If the list is spread over several regions, ask the rep. |
+| Minutes between emails | 10 |
+| New leads per day | 25 per attached mailbox, divided by the number of emails in the sequence, rounded down. With 3 emails that is 8 per mailbox. This keeps first emails plus follow-ups near the 25 a day of section 9b. |
+| Open and click tracking | On |
+| Plain text | No |
+| Follow-ups | 100% of leads |
+| Stop for a lead | When the lead replies. Always. |
+| Test emails | Every email of every campaign, sent to the rep's own address from `my-rules.md` |
 
 ## 9. When a mailbox counts as ready
 
@@ -124,7 +195,9 @@ or pause a campaign, or delete anything. The rep does those by hand.
 ## 9b. Which mailboxes to suggest
 
 After the campaigns are loaded, show the rep the mailboxes and suggest which
-to attach to each campaign. The rep attaches them; the skill never does.
+to attach to each campaign. The rep confirms or changes the suggestion. In
+the next step the skill attaches exactly the ones the rep confirmed
+(section 8).
 
 - Show every mailbox grouped by domain, with ready or not, reputation, days
   of warmup and daily limit.
@@ -170,7 +243,7 @@ this off: the log is how the rest of the team sees what was done.
 
 Every reply to the rep is short and has the same shape:
 
-- The first line names the step: "Step 5 of 9: Clean the list. Done."
+- The first line names the step: "Step 5 of 13: Clean the list. Done."
 - The result is in bullets, numbers first. No long explanations.
 - Anything the rep has to do is a numbered list, one action per step.
 - It ends with three numbered replies the rep can choose from, the
@@ -188,8 +261,9 @@ The detail goes in the team log, not in the chat. `SKILL.md` has an example.
 
 Run one step, report it, and stop. Never run several steps in one go, even
 when the next one is free: the rep sees each result before the next step
-starts. Loading into Smartlead, the mailbox check and the version release are
-three separate replies.
+starts. Loading into Smartlead, the mailbox check, attaching the mailboxes,
+the test email, the settings, the start and the version release are seven
+separate replies.
 
 ## Changes to these rules
 
@@ -203,6 +277,9 @@ three separate replies.
 | 6 | 2026-11-18 | Before any step, check Notion log access, Apollo, Smartlead, the email skill and the rep's rules. Nothing runs until all are in place. |
 | 7 | 2026-11-18 | Lists are shown as a visual table where the app can draw one, and the link is always given as well. |
 | 8 | 2026-11-18 | Each step has a named link for its log row, the company list is always saved in Apollo, and a request for several steps still runs one step per reply. |
+| 9 | 2026-11-28 | The skill may attach confirmed mailboxes, apply the sending settings and send a test email to the rep, each as its own step. It still never starts a campaign. Sending settings added as section 8b. The run has 12 steps. |
+| 10 | 2026-11-28 | The skill starts a campaign when the rep asks for it in the chat and then confirms the list. The test email comes before the settings, and with Gmail connected the skill reads it back and shows it in the chat. The rep is asked for the timing on every run. The run has 13 steps. |
+| 11 | 2026-11-28 | A run can start from a brand: the skill researches the brand's website, proposes 3 to 5 buyer types and the rep picks one. Added as section 0. |
 
 When you change a rule in this file, raise the version number at the top and
 add a line here. Every version release in the log records which rules version

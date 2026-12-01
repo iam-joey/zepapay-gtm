@@ -10,6 +10,10 @@ iGaming list". Needs the Apollo connector.
 Write down the filters before searching, and show them to the rep in a small
 table so they can correct them. A wrong filter wastes a whole list.
 
+If the rep picked a buyer type first (`flows/understand-brand.md`),
+`gtm-runs/<list>/buyer_type.md` already holds the filters. Start from those,
+and still show the table.
+
 | What the rep says | Apollo filter |
 |---|---|
 | Kind of business ("online casino", "forex broker") | `q_organization_keyword_tags`: 3 to 6 keywords, including the words the industry uses for itself |
@@ -20,9 +24,9 @@ table so they can correct them. A wrong filter wastes a whole list.
 | "Accepts crypto payments" | `currently_using_any_of_technology_uids`: `bitpay`, `coinbase_commerce`. These are the two crypto checkout providers Apollo detects. Keywords like "accepts crypto" return almost nothing. |
 | Things to leave out | `organization_not_locations`, `not_organization_naics_codes` |
 
-If the rep names only a product and no kind of company, do not guess the
-market. Say which kinds of company the team has targeted before (iGaming,
-forex, VPN and hosting providers), and ask which one they want.
+If the rep names only a brand or a product and no kind of company, do not
+guess the market. Run `flows/understand-brand.md` first: it researches the
+brand and proposes buyer types for the rep to pick from.
 
 Apply the company rules from the rep's `my-rules.md` as filters here: size
 limits, regions, companies to leave out. Otherwise leave size out unless the

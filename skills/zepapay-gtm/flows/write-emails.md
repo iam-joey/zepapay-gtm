@@ -64,8 +64,8 @@ Ask the `highrisk-cold-email` skill for a sequence for each segment, with:
 - Smartlead merge tags: only `{{first_name}}`, `{{company_name}}` and columns
   that exist in the segment file.
 
-Two changes to its output, because the mailboxes are attached later by the
-rep and each has its own signature:
+Two changes to its output, because the mailboxes are attached later (step 9)
+and each has its own signature:
 
 - Sign off with `%signature%`, not a name or `{{rep_first_name}}`.
 - Keep its opt-out line as the last line, after `%signature%`.

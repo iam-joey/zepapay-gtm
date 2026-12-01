@@ -23,8 +23,9 @@ python3 SKILL_DIR/scripts/smartlead_push.py gtm-runs/<list>/campaigns.json --pus
 This needs `SMARTLEAD_API_KEY`, either in the environment or in a `.env` file
 in the project folder. It creates each campaign,
 saves the emails and adds the leads. The campaigns are drafts. Tell the
-rep what is left for them to do in Smartlead: attach warmed-up mailboxes, set
-the schedule, and press start.
+rep what comes next: the mailbox check, then attaching mailboxes, a test
+email and the timing, each on their yes. Nothing reaches a lead until they
+ask for the campaign to be started and confirm it.
 
 The script records what it created in `push_result.json` and will not create
 the same campaign twice.
@@ -47,8 +48,10 @@ yourself:
 - Smartlead's reply reports how many leads were uploaded, not how many were
   kept. Read the campaign's leads back and tell the rep the real number.
 
-Never call the connector's tools that attach mailboxes, change a campaign's
-status, or delete anything.
+In this step, never call the connector's tools that attach mailboxes or
+change settings: those are steps 9 and 11 (`flows/set-up-campaigns.md`).
+In no step call a tool that deletes anything. A campaign's status changes
+only in step 12, on the rep's request and confirmation.
 
 ## Next
 
@@ -57,4 +60,4 @@ lead count as read back from Smartlead, and its link. Give the rep every
 campaign's link in the reply.
 
 Stop here. The mailbox check (`flows/check-mailboxes.md`) is the next step, in
-its own reply. The version release comes after that, in a third.
+its own reply.

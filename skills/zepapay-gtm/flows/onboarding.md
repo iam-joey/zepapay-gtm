@@ -47,7 +47,7 @@ their own balance.
 - **Claude Code:** in a terminal in the project folder, run
   `claude mcp login apollo`. A browser opens; sign in and approve.
 
-### Smartlead: draft campaigns, contact history, mailbox warmup
+### Smartlead: campaigns, contact history, mailboxes, test emails
 
 This one needs an API key. The rep finds it in Smartlead under
 Settings > API Keys. If they cannot see that page, the team's Smartlead admin
@@ -79,6 +79,17 @@ No API key. The rep signs in with their Notion account.
 - Their Notion account must be able to open the page `Zepapay GTM Log`. If it
   cannot, the page's owner has to share it with them.
 
+### Gmail: showing the test email in the chat (optional)
+
+With Gmail connected, the skill reads the test email from the rep's inbox,
+shows it in the chat and checks it. Without it, the rep opens the test email
+themselves. Nothing else changes.
+
+- **Claude chat and Claude Code:** Settings > Connectors > add Gmail, then
+  sign in with the account that owns the address the test emails go to.
+- The skill reads the test emails only. It opens nothing else in the rep's
+  mail, and it never sends, replies, labels or deletes there.
+
 ### The email skill
 
 Step 6 uses the `highrisk-cold-email` skill.
@@ -101,6 +112,7 @@ list. Nothing here spends credits or changes anything.
 | Smartlead | List the campaigns | "Smartlead: connected, 14 campaigns" |
 | Notion | Open the `GTM Activity Log` table (`flows/log.md` has its address) | "Notion: connected, the team log opens" |
 | Email skill | See whether `highrisk-cold-email` is in the list of skills | "Email skill: installed" |
+| Gmail (optional) | See whether a tool that searches Gmail is available. Do not search anything. | "Gmail: connected" or "Gmail: not connected, you check test emails yourself" |
 
 For anything that fails, say what failed and the one step that fixes it. Do
 not carry on to a step that needs a service that is not connected.
@@ -109,6 +121,10 @@ not carry on to a step that needs a service that is not connected.
 
 "What name should I use for you in the team log?" It fills the `Who` column,
 so the team can see who ran what.
+
+Then ask which email address test emails should go to. It is saved in
+`my-rules.md` as "My email". Step 10 sends the test email there and nowhere
+else.
 
 ## 4. Show the rules
 
@@ -124,7 +140,10 @@ Tell the rep there are two kinds of rules, in a few lines each.
 **The four rules nobody can change:**
 
 - Apollo credits are only spent after you say yes to the exact number.
-- Campaigns are created in Smartlead as drafts. You start them yourself.
+- Campaigns are created in Smartlead as drafts. The skill can attach
+  mailboxes, send you a test email and set the timing, each on your yes. It
+  starts a campaign only when you ask for it in the chat and then confirm
+  the list it shows you.
 - Every step is written to the team log in Notion.
 - No email promises approval or quotes rates, fees or settlement times.
 
@@ -135,7 +154,7 @@ I will save them as your rules. You can change them any time by saying 'change
 my rules'."
 
 Create their `my-rules.md` as a copy of `rules/my-rules-template.md`: their
-name filled in, plus a value in the **My rule** column for each rule they
+name and email filled in, plus a value in the **My rule** column for each rule they
 asked to change. Keep every row, and leave the others empty: an empty row
 means the team default. Create it
 even when they change nothing, holding only their name. That file is how the
@@ -154,6 +173,7 @@ Where the file goes:
 
 End with three or four examples, so they know what to type next:
 
+- "Here is our site. Who should we go after?"
 - "Find forex brokers in Cyprus."
 - "Here is a list of companies. Find the decision makers."
 - "Which mailboxes are warmed up?"

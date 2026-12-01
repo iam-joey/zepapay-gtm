@@ -16,6 +16,7 @@ files of your Claude Project).
 | Rule | My rule |
 |---|---|
 | My name (used in the team log) | |
+| My email (test emails are sent here) | |
 
 ## Who to contact
 
@@ -54,6 +55,18 @@ files of your Claude Project).
 | Warmup days before a mailbox is ready | 14 | |
 | Warmup reputation needed | 95% | |
 
+## Sending
+
+| Rule | Team default | My rule |
+|---|---|---|
+| Sending days | Monday to Friday | |
+| Sending hours | 09:00 to 18:00 | |
+| Timezone | Where most of the list is based | |
+| Minutes between emails | 10 | |
+| New leads per day | 25 per mailbox, divided by the emails in the sequence | |
+| Open and click tracking | On | |
+| Test emails | Every email of every campaign | |
+
 ## Anything else
 
 Write other instructions here as plain sentences, one per line. Claude will
@@ -63,8 +76,8 @@ read them before every step and ask if one is unclear.
 
 ## What you cannot change here
 
-Four team rules stay as they are: Apollo credits always need your yes,
-Smartlead campaigns are always created as drafts that you start yourself,
-every step is written to the team log, and no email makes a claim the brand
-cannot stand behind (no approval promises, no rates, fees or settlement
-times).
+Four team rules stay as they are: Apollo credits always need your yes, a
+Smartlead campaign is started only when you ask for it in the chat and then
+confirm, every step is written to the team log, and no email makes a claim
+the brand cannot stand behind (no approval promises, no rates, fees or
+settlement times).

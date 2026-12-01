@@ -4,7 +4,7 @@ Use this after the campaigns are loaded into Smartlead, or whenever the rep
 asks which mailboxes are warmed up. It only reads from Smartlead.
 
 Sending from a mailbox that is not warmed up lands in spam and damages the
-domain, so the rep needs this before attaching mailboxes to a campaign.
+domain, so this comes before any mailbox is attached to a campaign.
 
 ## Run the check
 
@@ -24,7 +24,7 @@ Each account carries its warmup status, warmup reputation, the date warmup
 started, the daily limit, and whether sending and receiving connect.
 
 This is its own step. Do not run it in the same reply as the load into
-Smartlead, and do not write the version release in the same reply as this.
+Smartlead, and do not attach mailboxes in the same reply as this.
 
 ## Tell the rep
 
@@ -52,18 +52,19 @@ Show the mailboxes, do not only count them.
 6. If the load is medium or high, say what would bring it down: more days,
    fewer leads per day, or more mailboxes on that brand's domain.
 
-Then stop and let the rep confirm or change the suggestion. Attaching is
-theirs to do in Smartlead, along with the schedule and pressing start.
+Then stop and let the rep confirm or change the suggestion. Attaching the
+mailboxes they confirmed is the next step (`flows/set-up-campaigns.md`), in
+its own reply.
 
 Do not rely on Smartlead's "total warmup emails sent" number. It reads 0 on
 mailboxes that have clearly been warming, so it says nothing either way.
 
-Never attach a mailbox to a campaign, and never change a mailbox's warmup or
-sending settings.
+This step only reads. Never attach a mailbox here, and never change a
+mailbox's warmup or sending limits in any step.
 
 ## Next
 
 Add a `Mailbox check` row to the team log (`flows/log.md`) and stop.
 
-The version release (step 9, `GTM Version Releases` table) is the next step,
-in its own reply.
+Attaching the mailboxes (step 9, `flows/set-up-campaigns.md`) is the next
+step, in its own reply.
