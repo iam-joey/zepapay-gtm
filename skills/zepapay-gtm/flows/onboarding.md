@@ -70,6 +70,15 @@ can give them the key.
   echo 'SMARTLEAD_API_KEY=YOUR_KEY' > .env
   ```
 
+In Claude chat and Cowork, also tell the rep how to set the connector's
+permissions, so the run does not stop for a click at every tool: every
+Apollo and Smartlead tool on "Always allow". Say that the skill's own rules
+still apply (a yes before credits are spent; a start only on their request
+and confirmation), and that a rep who wants a second check can leave the
+Smartlead tools that start, pause, stop or delete a campaign on "Ask every
+time". Then they switch both connectors on for the chat,
+in the tools menu next to the message box.
+
 The key goes into the connector settings or the terminal, never into the
 chat. A key typed into a chat stays in the conversation history, where anyone
 with access to that chat can read it. If the rep pastes a key in the chat

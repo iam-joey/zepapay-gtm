@@ -31,7 +31,79 @@ Optional:
 3. Start a chat and say **"set me up"**. It shows you how to connect Apollo
    and Smartlead, and tests both.
 
-### Claude Code
+## Connect Apollo and Smartlead (Cowork or Claude chat)
+
+You do this once. Saying "set me up" walks you through the same steps and
+tests both connections.
+
+### Apollo
+
+1. In Claude, open **Settings > Connectors**.
+2. Find **Apollo** and click **Connect**.
+3. Sign in with your own Apollo account and approve.
+
+Credits are spent from your own Apollo balance, and only after you say yes
+to the exact number.
+
+### Smartlead
+
+Smartlead has no sign-in button, so you add it as a custom connector with
+your API key.
+
+1. In Smartlead, open **Settings > API Keys** and copy your key. If you
+   cannot see that page, ask your Smartlead admin for the key.
+2. In Claude, open **Settings > Connectors** and click **Add custom
+   connector**.
+3. Name: `Smartlead`
+4. Address, with your key in place of `YOUR_KEY`:
+
+   ```
+   https://mcp.smartlead.ai/sse?user_api_key=YOUR_KEY
+   ```
+
+5. Click **Add**. Smartlead now shows in your list of connectors.
+
+Keep the key out of the chat. It goes only into the connector's address. If
+a key ever lands in a chat, make a new one in Smartlead and delete the old
+one.
+
+On a Team or Enterprise plan, custom connectors may be switched off for
+members. Then the workspace owner adds Smartlead once, and each person
+connects it.
+
+### Permissions
+
+Open each connector in **Settings > Connectors** to set what Claude may do
+without asking.
+
+| Connector | Reading (search, list, get) | Writing (create, add, update, send, start) |
+|---|---|---|
+| Apollo | Always allow | Always allow |
+| Smartlead | Always allow | Always allow |
+
+With everything on "Always allow", a run does not stop for a click at every
+tool. The skill's own rules still apply: it asks you before it spends Apollo
+credits, and it starts a campaign only when you ask for it in the chat and
+then confirm.
+
+If you want a second check, set the Smartlead tools that start, pause, stop
+or delete a campaign to "Ask every time". Then nothing goes out without a
+button press.
+
+### In each chat
+
+Before you start, check that Apollo and Smartlead are switched on for the
+chat: open the tools menu next to the message box and turn both on.
+
+### Optional
+
+- **Notion:** Settings > Connectors > Notion > Connect. Your log is kept
+  there. Skip it and the log is a file.
+- **Gmail:** Settings > Connectors > Gmail > Connect, with the account your
+  test emails go to. The skill then shows the test email in the chat. It
+  reads the test emails only.
+
+## Install in Claude Code
 
 ```bash
 claude plugin install zepapay-gtm --marketplace https://github.com/iam-joey/zepapay-gtm.git
@@ -40,8 +112,9 @@ claude plugin install zepapay-gtm --marketplace https://github.com/iam-joey/zepa
 This also installs `highrisk-cold-email`, the skill that writes the emails.
 
 Then open Claude in a folder for your outbound work and say **"set me up"**.
+It gives you the two commands that connect Apollo and Smartlead.
 
-### After a change to the skill
+## After a change to the skill
 
 Build the upload file again, from the repo's top folder:
 
