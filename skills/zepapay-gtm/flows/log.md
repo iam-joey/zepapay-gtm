@@ -1,13 +1,27 @@
-# The team log
+# The log
 
-The whole team follows the outbound work through one shared log. Write to it
-after every step, without being asked. A step that is not in the log did not
-happen as far as the rest of the team can tell.
+Every step of every run is written to a log, without being asked. A step
+that is not in the log did not happen as far as anyone else can tell.
 
 ## Where it lives
 
-In Notion, on the page `Zepapay GTM Log`, written through the Notion
-connector. It has two tables:
+The log has two homes. Notion is optional: a rep who has no Notion, or whose
+Notion is a different workspace from the team's, still runs every step.
+
+| Home | When it is used |
+|---|---|
+| The team's Notion log | The rep has a Notion connector and their account opens the two tables below |
+| A log file | Every other case |
+
+Work out which one at the start of a run (`SKILL.md`, "Before step 1") and
+say it in one line: "Log: the team's Notion" or "Log: a file in your
+folder". Never stop a run because Notion is missing, and do not ask the rep
+to connect it. Mention once, in onboarding, that it exists.
+
+### Notion
+
+The page `Zepapay GTM Log`, written through the Notion connector. It has two
+tables:
 
 | Table | What it holds | Data source |
 |---|---|---|
@@ -15,16 +29,39 @@ connector. It has two tables:
 | `GTM Version Releases` | One row per finished run that reached Smartlead | `collection://41bf5607-bd24-812a-a6f7-000b9e15c96f` |
 
 1. Use the data sources above. If one cannot be opened, search Notion for the
-   table by name.
-2. If a table does not exist, tell the rep and ask once before creating it,
-   because it will be visible to the team. Create it with the columns below.
-3. Access to the log is checked before any step starts (`SKILL.md`, "Before
-   step 1"). If the rep cannot open these tables, no step runs.
-4. If Notion stops working in the middle of a run, save the entry for the
-   step that just finished to `gtm-runs/activity_log.md`, tell the rep
-   plainly ("The team log was not updated. I saved the entry locally."), and
-   stop the run there. Do not start the next step until the log works again;
-   then copy the saved entry into Notion first.
+   table by name. If neither works, the rep is outside the team's workspace:
+   use the log file.
+2. Never create these tables on your own. A rep who wants the log in their
+   own Notion asks for it ("log to my Notion"). Then ask which page to put
+   it on, create the two tables with the columns below, and save both
+   addresses in their `my-rules.md` under "Where my log goes". From then on
+   use those in place of the team's.
+3. If Notion stops working in the middle of a run, write the row to the log
+   file, tell the rep in one line ("Notion did not take the row. I saved it
+   in the log file."), and carry on. When Notion works again, copy the saved
+   rows across, oldest first, before writing the next one.
+
+### The log file
+
+Two files in the rep's work folder, made on the first run:
+
+| File | What it holds |
+|---|---|
+| `gtm-runs/activity_log.md` | One row per step, every run |
+| `gtm-runs/releases.md` | One entry per finished run that reached Smartlead |
+
+- Each is a markdown table with the same columns as the Notion table, newest
+  row at the bottom. Fill `Logged at` yourself, with the date and time.
+- What would go in a Notion row's page (skipped leads, campaign links,
+  mailboxes) goes under the table, in a section headed with the row's
+  `Entry`.
+- Wherever this file says "the row's page" or "the page body", read "the
+  section under the table" when the log is a file.
+- In Claude chat there is no folder. Keep the log as one file in the chat,
+  show the new row in each reply, and hand the rep the file at the end of
+  the run to add to their Claude Project. Read it from the Project's files
+  at the start of the next run.
+- The log file holds no email addresses, the same as the Notion page.
 
 ## Activity Log: one row per step
 
@@ -34,7 +71,7 @@ Add the row as soon as the step is finished, before moving to the next one.
 |---|---|---|
 | Entry | Title | `<List name>: <Step>`, e.g. `Europe Accepts Crypto: Find companies` |
 | Date | Date | Today |
-| Logged at | Created time | The exact time the row was added. Notion fills it in by itself; do not set it. |
+| Logged at | Created time | The exact time the row was added. Notion fills it in by itself; do not set it. In the log file, write it. |
 | Who | Text | The rep's name, from `my-rules.md`. If it is not there, ask once. |
 | List | Text | The list name |
 | Step | Select | Research, Find companies, Find people, Sort and trim, Review and refine, Get emails, Clean the list, Write emails, Load to Smartlead, Mailbox check, Attach mailboxes, Test email, Campaign settings, Start campaign |
@@ -122,7 +159,8 @@ body of the row's Notion page, add:
    `people_skipped.csv` or `companies_left_out.csv`; copy from there.
 
 Leave email addresses out of the page. Never put this detail anywhere outside
-the team's workspace. Lead data does not go to GitHub.
+the team's workspace or the rep's own work folder. Lead data does not go to
+GitHub.
 
 The other rows carry their detail the same way: `Load to Smartlead` lists each
 campaign with its link and lead count, and `Mailbox check` lists each mailbox
@@ -143,10 +181,11 @@ the option on their yes.
 A version release is a snapshot of one run that reached Smartlead. Write it
 after the start (`flows/set-up-campaigns.md`, step 12), as the last step of
 the run. If the rep wants to start later, write it after the settings step.
-It goes in the `GTM Version Releases` table, not in the Activity Log.
+It goes in the `GTM Version Releases` table, not in the Activity Log. When
+the log is a file, it goes in `gtm-runs/releases.md`.
 
-The number: find the highest `Version` in the table and add one. The first is
-`v1`.
+The number: find the highest `Version` in the table (or in the file) and add
+one. The first is `v1`.
 
 | Column | Type | What goes in |
 |---|---|---|
@@ -195,5 +234,6 @@ live in Apollo and Smartlead, and the release links to them.
 ## Reading the log
 
 When the rep or anyone else asks "what was done today" or "show me the last
-release", read the tables and answer from them: the Activity Log filtered by
-Date for a daily view, or the newest row in Version Releases.
+release", read the log where it lives (Notion or the log file) and answer
+from it: the Activity Log filtered by Date for a daily view, or the newest
+row in Version Releases.

@@ -1,6 +1,6 @@
 {
   "name": "zepapay-gtm",
-  "description": "Zepapay's outbound workflow: find companies and decision makers in Apollo, clean and segment the list, write the emails with highrisk-cold-email, load draft campaigns into Smartlead, check and attach mailboxes, send a test email, set the timing, start a campaign when the rep asks and confirms, and log every step to Notion. It never starts a campaign on its own.",
+  "description": "Zepapay's outbound workflow: find companies and decision makers in Apollo, clean and segment the list, write the emails with highrisk-cold-email, load draft campaigns into Smartlead, check and attach mailboxes, send a test email, set the timing, start a campaign when the rep asks and confirms, and log every step, in Notion or in a file. It never starts a campaign on its own.",
   "author": {
     "name": "iam-joey"
   },

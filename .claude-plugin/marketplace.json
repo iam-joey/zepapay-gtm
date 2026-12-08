@@ -12,7 +12,7 @@
     },
     {
       "name": "highrisk-cold-email",
-      "source": { "source": "url", "url": "git@github.com:knivef/highrisk-cold-email.git" },
+      "source": { "source": "url", "url": "https://github.com/knivef/highrisk-cold-email.git" },
       "description": "The sales team's cold email skill: brands, claims rules, writing style. Lives in its own repo."
     }
   ]

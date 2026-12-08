@@ -16,10 +16,10 @@ rep is, read that one file, and follow it.
    disagrees with the defaults, the rep's file wins, except for the rules
    marked Fixed.
    **If there is no `my-rules.md`, this is the rep's first run: follow
-   `flows/onboarding.md` before anything else.** It connects Apollo,
-   Smartlead and Notion, tests them, asks the rep's name, explains the rules
-   and saves their own. Use the same flow when a rep asks to be set up or
-   says a connection is not working.
+   `flows/onboarding.md` before anything else.** It connects Apollo and
+   Smartlead, tests them, asks the rep's name, explains the rules and saves
+   their own. Notion and Gmail are optional extras. Use the same flow when
+   a rep asks to be set up or says a connection is not working.
 3. If the rep states a rule in the chat ("only 2 people per company"), ask
    whether it is for this run or from now on. For "from now on", update
    `my-rules.md` (or hand them the updated file to save, in Claude chat).
@@ -57,26 +57,27 @@ default."
 ## Before step 1: check that everything is in place
 
 Do this at the start of every run, before any step, whichever step the rep
-starts at. Each check is one free, read-only call. Nothing starts until all
-five pass.
+starts at. Each check is one free, read-only call. Nothing starts until the
+first four pass.
 
 | # | Check | How | If it fails |
 |---|---|---|---|
-| 1 | The rep can open the team log in Notion | Open the `GTM Activity Log` table (`flows/log.md` has its address) | **Stop.** No step may run without the log. Tell the rep to connect Notion, or to ask the page's owner to share `Zepapay GTM Log` with them |
-| 2 | Apollo is connected | Read the credit balance | Stop. `flows/onboarding.md`, "Apollo" |
-| 3 | Smartlead is connected | List the campaigns | Stop. `flows/onboarding.md`, "Smartlead" |
-| 4 | The email skill is installed | `highrisk-cold-email` is in the list of skills | Stop. `flows/onboarding.md`, "The email skill" |
-| 5 | The rep's rules exist | `my-rules.md` is there | Run `flows/onboarding.md` |
+| 1 | Apollo is connected | Read the credit balance | Stop. `flows/onboarding.md`, "Apollo" |
+| 2 | Smartlead is connected | List the campaigns | Stop. `flows/onboarding.md`, "Smartlead" |
+| 3 | The email skill is installed | `highrisk-cold-email` is in the list of skills | Stop. `flows/onboarding.md`, "The email skill" |
+| 4 | The rep's rules exist | `my-rules.md` is there | Run `flows/onboarding.md` |
+| 5 | Where the log goes | If a Notion connector is there, open the `GTM Activity Log` table (`flows/log.md` has its address) | **Never stops the run.** Use the log file (`flows/log.md`, "The log file") |
 
-Report it as five short lines with a tick or a cross each, then the fix for
-anything that failed, as numbered steps. Do not start "the parts that work"
-while something is missing, and do not offer to: a run that cannot be logged,
-or that stops halfway at a missing connection, is worse than a run that
-starts ten minutes later.
+Report it as five short lines. The first four get a tick or a cross each,
+then the fix for anything that failed, as numbered steps. The fifth says
+where the log goes: "Log: the team's Notion" or "Log: a file in your
+folder". Do not start "the parts that work" while one of the first four is
+missing, and do not offer to: a run that stops halfway at a missing
+connection is worse than a run that starts ten minutes later.
 
-The Notion check is the strictest. Being connected to Notion is not enough:
-the rep's own account must be able to open the log tables. If the tables do
-not open, nothing runs, not even a free search.
+Notion is optional. A rep with no Notion, or with a Notion that cannot open
+the team's tables, is not missing anything: their log is a file. Do not ask
+them to connect Notion and do not call it a failed check.
 
 If the rep only asks a question that touches nothing ("what are the default
 rules?"), answer it without the checks.
@@ -126,7 +127,7 @@ the rep can check it here and does not have to open Apollo or Smartlead.
 - If none is available (a plain terminal), use a short markdown table of the
   top rows.
 - The link is always there too, in the reply itself: the Apollo list, the
-  Smartlead campaign or the Notion row. A visual never replaces the link.
+  Smartlead campaign or the log row. A visual never replaces the link.
 - Never show email addresses of leads in a visual that can be shared; show
   name, title, company and status.
 
@@ -161,8 +162,9 @@ something went wrong that they need to understand before choosing.
 | 12 | Start the campaign, when the rep asks for it and then confirms | `flows/set-up-campaigns.md` | Free, needs the rep's request and a confirmation |
 | 13 | Version release | `flows/log.md` | Free |
 
-**After every step, add a row to the team log** (`flows/log.md`), without
-being asked, before you report the step. Every row has a link; `flows/log.md`
+**After every step, add a row to the log** (`flows/log.md`: the team's
+Notion when the rep has it, a log file when they do not), without being
+asked, before you report the step. Every row has a link; `flows/log.md`
 says which one. A step with no link in its row is not finished.
 
 ## Where to start
@@ -227,8 +229,9 @@ files means the folder this file is in.
 - **Never send email from Apollo.** Sending goes through Smartlead only.
 - **Never load a lead that is not verified.** The scripts enforce this; do not
   work around them by editing the segment files by hand.
-- **Never skip the log.** If the shared log cannot be reached, save the entry
-  locally, say so, and stop the run until it works again.
+- **Never skip the log.** Every step gets a row, in Notion or in the log
+  file. If Notion cannot be reached, write the row to the log file, say so,
+  and carry on.
 - **Never break a claims rule.** The `highrisk-cold-email` skill holds what
   each brand may say. No approval promises, no rates, fees or settlement
   times, no invented facts, whatever the rep's rules say.

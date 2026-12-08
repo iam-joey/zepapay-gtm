@@ -15,8 +15,9 @@ files of your Claude Project).
 
 | Rule | My rule |
 |---|---|
-| My name (used in the team log) | |
+| My name (used in the log) | |
 | My email (test emails are sent here) | |
+| Where my log goes (empty: the team's Notion if I can open it, otherwise a file in my folder) | |
 
 ## Who to contact
 
@@ -78,6 +79,6 @@ read them before every step and ask if one is unclear.
 
 Four team rules stay as they are: Apollo credits always need your yes, a
 Smartlead campaign is started only when you ask for it in the chat and then
-confirm, every step is written to the team log, and no email makes a claim
+confirm, every step is written to the log, and no email makes a claim
 the brand cannot stand behind (no approval promises, no rates, fees or
 settlement times).

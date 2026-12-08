@@ -1,6 +1,6 @@
 # Default rules
 
-Rules version: 11 (2026-11-28)
+Rules version: 12 (2026-12-08)
 
 These rules apply to every run. The rep can change any of them in their own
 `my-rules.md`; where the two files disagree, `my-rules.md` wins. Four rules
@@ -221,17 +221,21 @@ the next step the skill attaches exactly the ones the rep confirmed
 
 ## 10. Logging (Fixed)
 
-After every step, add a row to the shared team log. After every load into
-Smartlead, add a version release. See `flows/log.md`. The rep cannot switch
-this off: the log is how the rest of the team sees what was done.
+After every step, add a row to the log. After every load into Smartlead, add
+a version release. See `flows/log.md`. The rep cannot switch this off: the
+log is how anyone else sees what was done.
 
-- **Nothing runs without the log.** Before any step, check that the rep's
-  own Notion account can open the log tables. If it cannot, stop and tell
-  them how to get access. The same check covers Apollo, Smartlead, the email
-  skill and the rep's rules: everything is in place before step 1 starts.
-- Shared log: Notion, the page `Zepapay GTM Log`, with two tables:
+- **Every step is logged. Where it is logged depends on the rep.** With a
+  Notion account that opens the team's tables, the log is in Notion. With no
+  Notion, or a different Notion workspace, the log is a file in the rep's
+  work folder. Notion is optional and its absence never stops a run.
+- Before step 1, Apollo, Smartlead, the email skill and the rep's rules must
+  be in place. Those four stop a run when one is missing. The log does not.
+- Team log: Notion, the page `Zepapay GTM Log`, with two tables:
   `GTM Activity Log` (one row per step) and `GTM Version Releases` (one row
   per finished run).
+- Log file: `gtm-runs/activity_log.md` and `gtm-runs/releases.md`, with the
+  same columns.
 - Every row gets its tags from the tag rule in `flows/log.md`.
 - Every skipped company or person is logged with the reason it was skipped,
   from the first run on. A count alone is not enough: the team wants to see
@@ -252,7 +256,7 @@ Every reply to the rep is short and has the same shape:
 - A list (companies, people, campaigns, drafts, mailboxes) is shown as a
   visual table when the app can draw one, so the rep does not have to open
   Apollo or Smartlead to check it. In a plain terminal, a short table.
-- The link to the Apollo list, Smartlead campaign or Notion row is always in
+- The link to the Apollo list, Smartlead campaign or log row is always in
   the reply as well. This is a must, with or without a visual.
 
 The detail goes in the team log, not in the chat. `SKILL.md` has an example.
@@ -280,6 +284,7 @@ separate replies.
 | 9 | 2026-11-28 | The skill may attach confirmed mailboxes, apply the sending settings and send a test email to the rep, each as its own step. It still never starts a campaign. Sending settings added as section 8b. The run has 12 steps. |
 | 10 | 2026-11-28 | The skill starts a campaign when the rep asks for it in the chat and then confirms the list. The test email comes before the settings, and with Gmail connected the skill reads it back and shows it in the chat. The rep is asked for the timing on every run. The run has 13 steps. |
 | 11 | 2026-11-28 | A run can start from a brand: the skill researches the brand's website, proposes 3 to 5 buyer types and the rep picks one. Added as section 0. |
+| 12 | 2026-12-08 | Notion is optional. Every step is still logged: in the team's Notion when the rep can open it, otherwise in a log file in their work folder. Only Apollo, Smartlead, the email skill and the rep's rules are needed before step 1. |
 
 When you change a rule in this file, raise the version number at the top and
 add a line here. Every version release in the log records which rules version

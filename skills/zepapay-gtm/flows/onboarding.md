@@ -12,8 +12,9 @@ The rep is a sales person, not an engineer. Walk them through one thing at a
 time, in plain words, and test each connection yourself so they do not have to
 guess whether it worked. If they came with a task ("find forex brokers in
 Cyprus"), finish the whole setup first and then do the task. No step runs
-until Notion, Apollo, Smartlead and the email skill are all in place
-(`SKILL.md`, "Before step 1").
+until Apollo, Smartlead and the email skill are all in place (`SKILL.md`,
+"Before step 1"). Notion and Gmail are optional: never hold up the setup for
+them.
 
 ## 0. Make one home for the work
 
@@ -26,15 +27,19 @@ setup is saved into it.
   Claude in it every time. Their `my-rules.md`, their `.env` and their
   `gtm-runs/` lists are saved in it. The plugin itself is installed once and
   works in any folder.
+- **Cowork:** the home is a folder too. Ask the rep to make one (for example
+  `outbound`) and to pick it every time they start an outbound task. Their
+  `my-rules.md`, their `gtm-runs/` lists and their log file are saved in it.
 - **Claude chat:** the home is a Claude Project. Ask them to create one (for
   example "Outbound") and to start every outbound chat inside it. Their
   `my-rules.md` goes into the Project's files.
 
-## 1. Connect the three services
+## 1. Connect the two services
 
-Check which connectors this session has, then help with the ones that are
-missing. The steps differ between Claude chat and Claude Code, so first work
-out which one the rep is in (Claude Code has a project folder and a terminal).
+Apollo and Smartlead are all a rep needs. Check which connectors this session
+has, then help with the ones that are missing. The steps differ between
+Claude Code and the Claude app (chat and Cowork), so first work out which one
+the rep is in (Claude Code has a terminal).
 
 ### Apollo: finding companies, people and emails
 
@@ -43,7 +48,8 @@ same way they log in to Apollo normally (password, Google, or a code Apollo
 sends to their email), then approves the connection. Credits are spent from
 their own balance.
 
-- **Claude chat:** Settings > Connectors > add Apollo, then sign in.
+- **Claude chat and Cowork:** Settings > Connectors > add Apollo, then sign
+  in.
 - **Claude Code:** in a terminal in the project folder, run
   `claude mcp login apollo`. A browser opens; sign in and approve.
 
@@ -53,8 +59,8 @@ This one needs an API key. The rep finds it in Smartlead under
 Settings > API Keys. If they cannot see that page, the team's Smartlead admin
 can give them the key.
 
-- **Claude chat:** Settings > Connectors > Add custom connector, with this
-  address, their key in place of `YOUR_KEY`:
+- **Claude chat and Cowork:** Settings > Connectors > Add custom connector,
+  with this address, their key in place of `YOUR_KEY`:
   `https://mcp.smartlead.ai/sse?user_api_key=YOUR_KEY`
 - **Claude Code:** run these two lines once in a terminal in the project
   folder, with their key in place of `YOUR_KEY`:
@@ -70,14 +76,21 @@ with access to that chat can read it. If the rep pastes a key in the chat
 anyway, do not repeat it back or save it to a file other than `.env`; tell
 them to make a new key in Smartlead and delete the old one.
 
-### Notion: the team log
+### Notion: the team log (optional)
 
-No API key. The rep signs in with their Notion account.
+Without Notion, every step is logged to a file in the rep's folder
+(`flows/log.md`, "The log file"). Nothing else changes. Say this in one line
+and move on; do not ask the rep to connect Notion.
 
-- **Claude chat and Claude Code:** Settings > Connectors > add Notion, then
-  sign in.
+A rep on the Zepapay team who wants their steps in the shared log connects
+it. No API key; they sign in with their Notion account.
+
+- **Claude chat, Cowork and Claude Code:** Settings > Connectors > add
+  Notion, then sign in.
 - Their Notion account must be able to open the page `Zepapay GTM Log`. If it
-  cannot, the page's owner has to share it with them.
+  cannot, the log stays a file until the page's owner shares it with them.
+- A rep in another Notion workspace can have the log there: they say "log to
+  my Notion" and name a page (`flows/log.md`, "Notion").
 
 ### Gmail: showing the test email in the chat (optional)
 
@@ -85,8 +98,9 @@ With Gmail connected, the skill reads the test email from the rep's inbox,
 shows it in the chat and checks it. Without it, the rep opens the test email
 themselves. Nothing else changes.
 
-- **Claude chat and Claude Code:** Settings > Connectors > add Gmail, then
-  sign in with the account that owns the address the test emails go to.
+- **Claude chat, Cowork and Claude Code:** Settings > Connectors > add
+  Gmail, then sign in with the account that owns the address the test emails
+  go to.
 - The skill reads the test emails only. It opens nothing else in the rep's
   mail, and it never sends, replies, labels or deletes there.
 
@@ -95,11 +109,13 @@ themselves. Nothing else changes.
 Step 6 uses the `highrisk-cold-email` skill.
 
 - **Claude Code:** it is installed together with this plugin, as a
-  dependency, so there is nothing to do. If it is missing, the rep's GitHub
-  account probably has no access to `knivef/highrisk-cold-email`; once it
-  does, running the install command from the README again brings it in.
-- **Claude chat:** upload `highrisk-cold-email.skill` (from that repo's `dist`
-  folder) under Settings > Skills.
+  dependency, so there is nothing to do. If it is missing, running the
+  install command from the README again brings it in. Its repo is public,
+  so no GitHub account is needed.
+- **Claude chat and Cowork:** if `highrisk-cold-email` is not in the list of
+  skills, download `highrisk-cold-email.skill` from
+  `https://github.com/knivef/highrisk-cold-email/tree/main/dist` and upload
+  it under Settings > Skills.
 
 ## 2. Test each connection
 
@@ -110,17 +126,19 @@ list. Nothing here spends credits or changes anything.
 |---|---|---|
 | Apollo | Read the credit balance, or list the saved lists | "Apollo: connected, 1,918 credits left" |
 | Smartlead | List the campaigns | "Smartlead: connected, 14 campaigns" |
-| Notion | Open the `GTM Activity Log` table (`flows/log.md` has its address) | "Notion: connected, the team log opens" |
 | Email skill | See whether `highrisk-cold-email` is in the list of skills | "Email skill: installed" |
+| Notion (optional) | Only if a Notion connector is there: open the `GTM Activity Log` table (`flows/log.md` has its address) | "Log: the team's Notion" or "Log: a file in your folder" |
 | Gmail (optional) | See whether a tool that searches Gmail is available. Do not search anything. | "Gmail: connected" or "Gmail: not connected, you check test emails yourself" |
 
 For anything that fails, say what failed and the one step that fixes it. Do
-not carry on to a step that needs a service that is not connected.
+not carry on to a step that needs a service that is not connected. Notion and
+Gmail never count as failed: without them the log is a file and the rep
+opens the test email themselves.
 
 ## 3. Ask their name
 
-"What name should I use for you in the team log?" It fills the `Who` column,
-so the team can see who ran what.
+"What name should I use for you in the log?" It fills the `Who` column, so
+anyone reading the log can see who ran what.
 
 Then ask which email address test emails should go to. It is saved in
 `my-rules.md` as "My email". Step 10 sends the test email there and nowhere
@@ -144,7 +162,8 @@ Tell the rep there are two kinds of rules, in a few lines each.
   mailboxes, send you a test email and set the timing, each on your yes. It
   starts a campaign only when you ask for it in the chat and then confirm
   the list it shows you.
-- Every step is written to the team log in Notion.
+- Every step is written to the log: the team's Notion when you have it, a
+  file in your folder when you do not.
 - No email promises approval or quotes rates, fees or settlement times.
 
 ## 5. Offer their own rules
@@ -162,7 +181,7 @@ next chat knows this rep has been set up.
 
 Where the file goes:
 
-- **Claude Code:** save it as `my-rules.md` in the project folder.
+- **Claude Code and Cowork:** save it as `my-rules.md` in the work folder.
 - **Claude chat:** give them the file and tell them to add it to the files of
   the Claude Project they use for this work. Say why: a new chat does not
   remember the last one, so without the file in the Project the skill will
