@@ -1,6 +1,6 @@
 # Default rules
 
-Rules version: 13 (2026-12-08)
+Rules version: 14 (2026-12-08)
 
 These rules apply to every run. The rep can change any of them in their own
 `my-rules.md`; where the two files disagree, `my-rules.md` wins. Four rules
@@ -265,7 +265,12 @@ Every reply to the rep is short and has the same shape:
 - The link to the Apollo list, Smartlead campaign or log row is always in
   the reply as well. This is a must, with or without a visual.
 
-The detail goes in the team log, not in the chat. `SKILL.md` has an example.
+- Everything a step produces is shown in the chat. The rep never has to
+  open a file, Apollo, Smartlead or Notion to see a result. A link is an
+  extra, not the way to see it.
+
+The detail goes in the team log, not in the reply. When the rep asks for
+any of it, it is shown in the chat. `SKILL.md` has an example.
 
 ## 12. One step at a time
 
@@ -274,6 +279,19 @@ when the next one is free: the rep sees each result before the next step
 starts. Loading into Smartlead, the mailbox check, attaching the mailboxes,
 the test email, the settings, the start and the version release are seven
 separate replies.
+
+## 13. Learning from the rep
+
+When the rep states a rule or corrects something the skill made, the skill
+saves it in the rep's own `my-rules.md` straight away, says in one line what
+it learned, and applies it from then on. It does not ask "this run or from
+now on?".
+
+- "Undo" or "forget that" removes the last thing learned.
+- Something meant for this time only ("for this list") is applied and not
+  saved.
+- A Fixed rule cannot be changed this way.
+- Only the rep's own rules change. These team rules do not.
 
 ## Changes to these rules
 
@@ -292,6 +310,7 @@ separate replies.
 | 11 | 2026-11-28 | A run can start from a brand: the skill researches the brand's website, proposes 3 to 5 buyer types and the rep picks one. Added as section 0. |
 | 12 | 2026-12-08 | Notion is optional. Every step is still logged: in the team's Notion when the rep can open it, otherwise in a log file in their work folder. Only Apollo, Smartlead, the email skill and the rep's rules are needed before step 1. |
 | 13 | 2026-12-08 | The rep can ask "what is next?" and pick a campaign from the Notion campaign calendar. A run that started there writes its status, counts and links back to the campaign's row. Optional, for reps who use the calendar. A rep in another Notion workspace gets an empty copy of the two log tables in their own Notion, made without questions. |
+| 14 | 2026-12-08 | Everything a step produces is shown in the chat; the rep never has to open a file or a tool to see a result. The brand step shows who to target and what the competitors are doing. The skill learns from the rep: a rule or a correction is saved to their own rules straight away, with one line saying so. Added as section 13. |
 
 When you change a rule in this file, raise the version number at the top and
 add a line here. Every version release in the log records which rules version

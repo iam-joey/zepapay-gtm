@@ -20,10 +20,12 @@ rep is, read that one file, and follow it.
    Smartlead, tests them, asks the rep's name, explains the rules and saves
    their own. Notion and Gmail are optional extras. Use the same flow when
    a rep asks to be set up or says a connection is not working.
-3. If the rep states a rule in the chat ("only 2 people per company"), ask
-   whether it is for this run or from now on. For "from now on", update
-   `my-rules.md` (or hand them the updated file to save, in Claude chat).
-   `rules/my-rules-template.md` is the starting point for a rep who has none.
+3. Learn from the rep. When the rep states a rule ("only 2 people per
+   company") or corrects something you made ("too long", "always show the
+   company size"), save it to `my-rules.md` straight away and apply it from
+   then on. Do not ask "this run or from now on?". See "Learn from the
+   rep's feedback" below. `rules/my-rules-template.md` is the starting
+   point for a rep who has none.
 
 Tell the rep in one line which of their own rules are in force for this run.
 
@@ -40,15 +42,41 @@ rule the step uses:
 - **My rule is filled in:** use it.
 - **My rule is empty, or the row or the whole file is missing or empty:** use
   `rules/defaults.md`.
-- **A line under "Anything else":** follow it if it is clear. If it could
-  mean two things, or it conflicts with a row in the tables, ask the rep
-  before the step runs.
+- **A line under "Anything else" or "What Claude learned from me":** follow
+  it if it is clear. If it could mean two things, or it conflicts with a row
+  in the tables, ask the rep before the step runs.
 - **A value that breaks a Fixed rule:** do not apply it. Tell the rep which
   rule it conflicts with.
 
-When the rep states a rule in the chat, write it into the matching row. Only
-use "Anything else" when no row fits. Never rewrite rows the rep did not
-mention.
+### Learn from the rep's feedback
+
+The rep should never have to say the same thing twice. When they state a
+rule or correct something you made, learn it without being asked:
+
+1. **Save it now.** A value that has a row in the tables goes in that row's
+   **My rule** column. Anything else, such as how a reply should look, what
+   to show or leave out, or how to word something, goes as one plain line
+   under "What Claude learned from me", with the date. Add that section if
+   the file does not have it yet.
+2. **Say it in one line**, so the rep can stop it: "Learned: at most 2
+   people per company. Say 'undo' to drop it."
+3. **Apply it from this reply on**, in this run and every later one.
+
+Do not save:
+
+- Something for this time only ("for this list", "just today"). Apply it
+  and leave the file alone.
+- A value that breaks a Fixed rule. Tell the rep which rule it conflicts
+  with.
+- Something that could mean two things. Ask one short question first.
+
+"Undo" or "forget that" removes the last thing learned. Never rewrite rows
+or lines the rep did not mention. A new line that contradicts an older one
+replaces it. In Claude chat, where the file cannot be written, hand the rep
+the updated file to save.
+
+Only the rep's own `my-rules.md` is changed this way. The team's
+`rules/defaults.md` is never changed from one rep's feedback.
 
 Say in one line which rules apply to the step you are about to run: "Using
 your rule: at most 2 people per company. Everything else is the team
@@ -115,9 +143,13 @@ Reply with a number:
 The rep can always type something else. Where a real choice button is
 available (Claude Code's question tool), use it for the three replies.
 
-**Show lists as a visual, with the link.** When a step produces a list
-(companies, people, leads per campaign, email drafts, mailboxes), show it so
-the rep can check it here and does not have to open Apollo or Smartlead.
+**Show everything in the chat.** The rep never has to leave the chat to see
+a result. Whatever a step produces (companies, people, leads per campaign,
+email drafts, mailboxes, a brand's targets and competitors, the research
+behind them, log rows, campaign status) is shown here, as a visual. Never
+answer with "open the file", "see it in Apollo" or "check Smartlead": a
+link is an extra, not the way to see the result. When the rep asks for
+something that sits in a file or in a tool, read it and show it.
 
 - If a visual tool is available (the widget or artifact tool in the Claude
   app), render the list as a clean table there: sortable columns, a count in
@@ -150,7 +182,7 @@ something went wrong that they need to understand before choosing.
 | 1 | Find companies | `flows/find-companies.md` | Free |
 | 2 | Find people in those companies | `flows/find-people.md` | Free |
 | 3 | Sort into categories, keep 3 per company | `flows/find-people.md` | Free |
-| | The rep reviews the people in Apollo and asks for changes, as often as they want | `flows/find-people.md` | Free |
+| | The rep reviews the people, shown in the chat, and asks for changes, as often as they want | `flows/find-people.md` | Free |
 | 4 | Get emails, for all or for a shortlist the rep names | `flows/find-people.md` | Apollo credits, needs a yes |
 | 5 | Clean the list and build segments | `flows/prepare-list.md` | Free |
 | 6 | Pick the brand and write the emails | `flows/write-emails.md`, with the `highrisk-cold-email` skill | Needs the rep's approval |

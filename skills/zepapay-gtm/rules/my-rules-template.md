@@ -76,6 +76,14 @@ read them before every step and ask if one is unclear.
 
 -
 
+## What Claude learned from me
+
+Claude adds a line here when you correct it or ask for something to be done
+differently, so you never have to say it twice. Delete a line to make it
+forget, or tell Claude "forget that".
+
+-
+
 ## What you cannot change here
 
 Four team rules stay as they are: Apollo credits always need your yes, a
