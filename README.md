@@ -51,6 +51,9 @@ Build the upload file again, from the repo's top folder:
 
 ## Steps
 
+Planning campaigns in the team's Notion calendar? Ask **"what is next?"**
+and pick one. Its row is updated as the run goes.
+
 Not sure who to target? Give it a brand's website first. It researches the
 brand and proposes 3 to 5 buyer types for you to pick from.
 

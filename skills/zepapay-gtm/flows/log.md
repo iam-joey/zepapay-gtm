@@ -10,13 +10,14 @@ Notion is a different workspace from the team's, still runs every step.
 
 | Home | When it is used |
 |---|---|
-| The team's Notion log | The rep has a Notion connector and their account opens the two tables below |
-| A log file | Every other case |
+| The team's Notion log | The rep's Notion account opens the two tables below |
+| The rep's own Notion log | Notion is connected but the team's tables do not open: an empty copy of the two tables, made in the rep's own Notion |
+| A log file | No Notion connector, or the copy could not be made |
 
 Work out which one at the start of a run (`SKILL.md`, "Before step 1") and
-say it in one line: "Log: the team's Notion" or "Log: a file in your
-folder". Never stop a run because Notion is missing, and do not ask the rep
-to connect it. Mention once, in onboarding, that it exists.
+say it in one line: "Log: the team's Notion", "Log: your Notion" or "Log: a
+file in your folder". Never stop a run because of Notion. Onboarding asks
+the rep once to connect it; if they skip it, the log is a file.
 
 ### Notion
 
@@ -28,15 +29,25 @@ tables:
 | `GTM Activity Log` | One row per step, every run | `collection://41bf5607-bd24-8130-9c59-000b4796fcaf` |
 | `GTM Version Releases` | One row per finished run that reached Smartlead | `collection://41bf5607-bd24-812a-a6f7-000b9e15c96f` |
 
-1. Use the data sources above. If one cannot be opened, search Notion for the
-   table by name. If neither works, the rep is outside the team's workspace:
-   use the log file.
-2. Never create these tables on your own. A rep who wants the log in their
-   own Notion asks for it ("log to my Notion"). Then ask which page to put
-   it on, create the two tables with the columns below, and save both
-   addresses in their `my-rules.md` under "Where my log goes". From then on
-   use those in place of the team's.
-3. If Notion stops working in the middle of a run, write the row to the log
+1. If the rep's `my-rules.md` has addresses under "Where my log goes", use
+   those. Otherwise use the data sources above.
+2. If the team's tables do not open, the rep is in another Notion
+   workspace. Make them their own copy, without asking and without asking
+   for a name or a place:
+   - First search their Notion for a page named `Zepapay GTM Log` that
+     already has both tables. If it is there, use it.
+   - If not, create a page named `Zepapay GTM Log` and, on it, the two
+     tables `GTM Activity Log` and `GTM Version Releases`, with exactly the
+     columns, types and select options listed below. Leave them empty.
+   - Save both table addresses in their `my-rules.md` under "Where my log
+     goes", and tell the rep in one line, with the link: "I made a log in
+     your Notion."
+   - Copy the structure only. Never copy rows from the team's log into
+     someone else's workspace.
+3. If the copy cannot be made (no permission, a connector error), do not
+   retry and do not ask the rep to fix it. Use the log file and say so in
+   one line.
+4. If Notion stops working in the middle of a run, write the row to the log
    file, tell the rep in one line ("Notion did not take the row. I saved it
    in the log file."), and carry on. When Notion works again, copy the saved
    rows across, oldest first, before writing the next one.

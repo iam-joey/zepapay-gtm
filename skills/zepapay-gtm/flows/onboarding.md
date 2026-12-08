@@ -78,19 +78,20 @@ them to make a new key in Smartlead and delete the old one.
 
 ### Notion: the team log (optional)
 
-Without Notion, every step is logged to a file in the rep's folder
-(`flows/log.md`, "The log file"). Nothing else changes. Say this in one line
-and move on; do not ask the rep to connect Notion.
-
-A rep on the Zepapay team who wants their steps in the shared log connects
-it. No API key; they sign in with their Notion account.
+Ask the rep once to connect Notion, and say they can skip it: "Connect
+Notion and I keep your log there. Or skip it and I keep it in a file." No
+API key; they sign in with their Notion account. Do not ask a second time.
 
 - **Claude chat, Cowork and Claude Code:** Settings > Connectors > add
   Notion, then sign in.
-- Their Notion account must be able to open the page `Zepapay GTM Log`. If it
-  cannot, the log stays a file until the page's owner shares it with them.
-- A rep in another Notion workspace can have the log there: they say "log to
-  my Notion" and name a page (`flows/log.md`, "Notion").
+- If their account opens the team's page `Zepapay GTM Log`, the log goes
+  there.
+- If it does not, they are in another Notion workspace. Make an empty copy
+  of the two log tables in their own Notion, without asking for a name or a
+  place (`flows/log.md`, "Notion"), and log there.
+- If Notion is skipped, or the copy cannot be made (no permission, a
+  connector error), the log is a file in their folder (`flows/log.md`, "The
+  log file"). Say it in one line and move on.
 
 ### Gmail: showing the test email in the chat (optional)
 
@@ -127,7 +128,7 @@ list. Nothing here spends credits or changes anything.
 | Apollo | Read the credit balance, or list the saved lists | "Apollo: connected, 1,918 credits left" |
 | Smartlead | List the campaigns | "Smartlead: connected, 14 campaigns" |
 | Email skill | See whether `highrisk-cold-email` is in the list of skills | "Email skill: installed" |
-| Notion (optional) | Only if a Notion connector is there: open the `GTM Activity Log` table (`flows/log.md` has its address) | "Log: the team's Notion" or "Log: a file in your folder" |
+| Notion (optional) | Only if a Notion connector is there: open the `GTM Activity Log` table (`flows/log.md` has its address). If it does not open, make the rep's own copy | "Log: the team's Notion", "Log: your Notion" or "Log: a file in your folder" |
 | Gmail (optional) | See whether a tool that searches Gmail is available. Do not search anything. | "Gmail: connected" or "Gmail: not connected, you check test emails yourself" |
 
 For anything that fails, say what failed and the one step that fixes it. Do

@@ -1,6 +1,6 @@
 ---
 name: zepapay-gtm
-description: Zepapay's outbound sales workflow, from a brand or a target to tested Smartlead campaigns, with every step in the team log. Researches a brand's website and proposes buyer types, finds companies and decision makers in Apollo (at most 3 per company), cleans and segments the list, loads draft campaigns into Smartlead, checks and attaches warmed-up mailboxes, sends the rep a test email, sets the timing, and starts a campaign only when the rep asks and confirms. Use this whenever someone on the Zepapay or PayRam team gives a brand or website and asks who to target, asks to find companies, mentions Apollo, shares a lead list or CSV, asks to segment leads, mentions Smartlead campaigns, mailbox warmup, a test email or starting a campaign, asks what was done today or for the team log, wants to change their rules or get set up, or says things like "find forex brokers in Cyprus", "who should we target for Sepa Mint" or "set up a campaign", even if they do not name the skill. Emails are written by highrisk-cold-email.
+description: Zepapay's outbound sales workflow, from a brand or a target to tested Smartlead campaigns, with every step in the team log. Researches a brand's website and proposes buyer types, finds companies and decision makers in Apollo, cleans and segments the list, loads draft campaigns into Smartlead, checks and attaches warmed-up mailboxes, sends the rep a test email, sets the timing, and starts a campaign only when the rep asks and confirms. Use this whenever someone on the Zepapay or PayRam team gives a brand or website and asks who to target, asks to find companies, mentions Apollo, shares a lead list or CSV, asks to segment leads, mentions Smartlead campaigns, mailbox warmup, a test email or starting a campaign, asks what campaign is next, what was done today or for the log, wants to change their rules or get set up, or says things like "find forex brokers in Cyprus", "who should we target for Sepa Mint" or "set up a campaign", even if they do not name the skill. Emails are written by highrisk-cold-email.
 ---
 
 # Zepapay GTM
@@ -66,18 +66,18 @@ first four pass.
 | 2 | Smartlead is connected | List the campaigns | Stop. `flows/onboarding.md`, "Smartlead" |
 | 3 | The email skill is installed | `highrisk-cold-email` is in the list of skills | Stop. `flows/onboarding.md`, "The email skill" |
 | 4 | The rep's rules exist | `my-rules.md` is there | Run `flows/onboarding.md` |
-| 5 | Where the log goes | If a Notion connector is there, open the `GTM Activity Log` table (`flows/log.md` has its address) | **Never stops the run.** Use the log file (`flows/log.md`, "The log file") |
+| 5 | Where the log goes | If a Notion connector is there, open the `GTM Activity Log` table (`flows/log.md` has its address) | **Never stops the run.** Make the rep's own copy in their Notion, or use the log file (`flows/log.md`, "Where it lives") |
 
 Report it as five short lines. The first four get a tick or a cross each,
 then the fix for anything that failed, as numbered steps. The fifth says
-where the log goes: "Log: the team's Notion" or "Log: a file in your
-folder". Do not start "the parts that work" while one of the first four is
+where the log goes: "Log: the team's Notion", "Log: your Notion" or "Log: a
+file in your folder". Do not start "the parts that work" while one of the first four is
 missing, and do not offer to: a run that stops halfway at a missing
 connection is worse than a run that starts ten minutes later.
 
-Notion is optional. A rep with no Notion, or with a Notion that cannot open
-the team's tables, is not missing anything: their log is a file. Do not ask
-them to connect Notion and do not call it a failed check.
+Notion is optional. A rep whose Notion cannot open the team's tables gets an
+empty copy of them in their own Notion. A rep with no Notion gets a log
+file. Neither is a failed check.
 
 If the rep only asks a question that touches nothing ("what are the default
 rules?"), answer it without the checks.
@@ -167,6 +167,10 @@ Notion when the rep has it, a log file when they do not), without being
 asked, before you report the step. Every row has a link; `flows/log.md`
 says which one. A step with no link in its row is not finished.
 
+**When the run came from the campaign calendar, update its row as well**
+(`flows/campaigns.md`, "Write back"), after the log row. Runs that started
+from a brand or a target in the chat have no row, so skip this.
+
 ## Where to start
 
 The rep does not have to begin at step 1. Look at what they brought:
@@ -182,7 +186,8 @@ The rep does not have to begin at step 1. Look at what they brought:
 | A list and finished emails | 7. Load into Smartlead |
 | A question about mailboxes or warmup | 8. Check the mailboxes |
 | Draft campaigns from an earlier run that need mailboxes, a test email, timing or starting | 8. Check the mailboxes, then 9 to 12 |
-| "What was done today?", "show the last release" | Read the team log (`flows/log.md`) |
+| "What is next?", "what campaigns are there today", "run the next campaign" | The campaign calendar (`flows/campaigns.md`) |
+| "What was done today?", "show the last release" | Read the log (`flows/log.md`) |
 | "Set me up", "how do I start", a connection that fails | Onboarding (`flows/onboarding.md`) |
 
 Tell them apart by the rep's words ("find", "categorise", "write the emails")

@@ -17,7 +17,8 @@ files of your Claude Project).
 |---|---|
 | My name (used in the log) | |
 | My email (test emails are sent here) | |
-| Where my log goes (empty: the team's Notion if I can open it, otherwise a file in my folder) | |
+| My campaign calendar (empty: the team's Campaigns table in Notion, if I can open it) | |
+| Where my log goes (empty: the team's Notion if I can open it, otherwise my own Notion copy or a file in my folder) | |
 
 ## Who to contact
 

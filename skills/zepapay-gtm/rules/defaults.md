@@ -1,6 +1,6 @@
 # Default rules
 
-Rules version: 12 (2026-12-08)
+Rules version: 13 (2026-12-08)
 
 These rules apply to every run. The rep can change any of them in their own
 `my-rules.md`; where the two files disagree, `my-rules.md` wins. Four rules
@@ -226,9 +226,11 @@ a version release. See `flows/log.md`. The rep cannot switch this off: the
 log is how anyone else sees what was done.
 
 - **Every step is logged. Where it is logged depends on the rep.** With a
-  Notion account that opens the team's tables, the log is in Notion. With no
-  Notion, or a different Notion workspace, the log is a file in the rep's
-  work folder. Notion is optional and its absence never stops a run.
+  Notion account that opens the team's tables, the log is in the team's
+  Notion. In a different Notion workspace, the skill makes an empty copy of
+  the two log tables there and logs to it. With no Notion, or when the copy
+  cannot be made, the log is a file in the rep's work folder. Notion is
+  optional and its absence never stops a run.
 - Before step 1, Apollo, Smartlead, the email skill and the rep's rules must
   be in place. Those four stop a run when one is missing. The log does not.
 - Team log: Notion, the page `Zepapay GTM Log`, with two tables:
@@ -236,6 +238,10 @@ log is how anyone else sees what was done.
   per finished run).
 - Log file: `gtm-runs/activity_log.md` and `gtm-runs/releases.md`, with the
   same columns.
+- A run that the rep picked from the campaign calendar in Notion also
+  updates that campaign's row after each step: status, counts and links
+  (`flows/campaigns.md`). The calendar is optional, the same as Notion. A
+  send date in the calendar never starts a campaign.
 - Every row gets its tags from the tag rule in `flows/log.md`.
 - Every skipped company or person is logged with the reason it was skipped,
   from the first run on. A count alone is not enough: the team wants to see
@@ -285,6 +291,7 @@ separate replies.
 | 10 | 2026-11-28 | The skill starts a campaign when the rep asks for it in the chat and then confirms the list. The test email comes before the settings, and with Gmail connected the skill reads it back and shows it in the chat. The rep is asked for the timing on every run. The run has 13 steps. |
 | 11 | 2026-11-28 | A run can start from a brand: the skill researches the brand's website, proposes 3 to 5 buyer types and the rep picks one. Added as section 0. |
 | 12 | 2026-12-08 | Notion is optional. Every step is still logged: in the team's Notion when the rep can open it, otherwise in a log file in their work folder. Only Apollo, Smartlead, the email skill and the rep's rules are needed before step 1. |
+| 13 | 2026-12-08 | The rep can ask "what is next?" and pick a campaign from the Notion campaign calendar. A run that started there writes its status, counts and links back to the campaign's row. Optional, for reps who use the calendar. A rep in another Notion workspace gets an empty copy of the two log tables in their own Notion, made without questions. |
 
 When you change a rule in this file, raise the version number at the top and
 add a line here. Every version release in the log records which rules version
