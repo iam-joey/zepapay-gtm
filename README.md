@@ -19,6 +19,14 @@ Optional:
 - Gmail, to see the test email in the chat. Without it, you open the test
   email yourself.
 
+Recommended:
+
+- The ICP builder ([knivef/zepapay-emails-gtm](https://github.com/knivef/zepapay-emails-gtm)).
+  It turns a brand into a saved, reusable target profile through a few
+  multiple-choice questions: buyer group, leave-outs, countries, role order,
+  credit cap, segments and sending plan. Then "run <Brand>'s ICP" starts this
+  workflow at step 1 with those filters, and nobody types the targeting again.
+
 ## Install
 
 ### Cowork or Claude chat (no terminal)
@@ -27,7 +35,9 @@ Optional:
    - `zepapay-gtm.skill` from the `dist` folder of this repo
    - `highrisk-cold-email.skill` from the `dist` folder of
      [knivef/highrisk-cold-email](https://github.com/knivef/highrisk-cold-email/tree/main/dist)
-2. In Claude, open Settings, find Skills, and upload both files.
+   - Recommended: `icp-builder.skill` from the `dist` folder of
+     [knivef/zepapay-emails-gtm](https://github.com/knivef/zepapay-emails-gtm/tree/main/dist)
+2. In Claude, open Settings, find Skills, and upload the files.
 3. Start a chat and say **"set me up"**. It shows you how to connect Apollo
    and Smartlead, and tests both.
 
@@ -111,6 +121,12 @@ claude plugin install zepapay-gtm --marketplace https://github.com/iam-joey/zepa
 
 This also installs `highrisk-cold-email`, the skill that writes the emails.
 
+Recommended: the ICP builder, from the same marketplace.
+
+```bash
+claude plugin install zepapay-icp-builder@zepapay-gtm
+```
+
 Then open Claude in a folder for your outbound work and say **"set me up"**.
 It gives you the two commands that connect Apollo and Smartlead.
 
@@ -129,6 +145,11 @@ and pick one. Its row is updated as the run goes.
 
 Not sure who to target? Give it a brand's website first. It researches the
 brand and proposes 3 to 5 buyer types for you to pick from.
+
+Running the same brand again and again? Save its target as an ICP profile
+with the ICP builder ("build an ICP for RampMatch"), then say "run
+RampMatch's ICP". The run starts at step 1 with the profile's filters and
+records the profile's version in the release.
 
 1. Find companies
 2. Find the people in them

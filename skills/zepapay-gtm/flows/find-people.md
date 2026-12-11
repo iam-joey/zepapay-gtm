@@ -19,6 +19,15 @@ say otherwise:
 
 Show the rep the titles and the companies or filters you will search, then go.
 
+If an ICP profile is in force, search with its `apollo.people_search` block
+and keep people in the order of its `people.priority_order`, at most
+`people.max_per_company` per company, with its `people.fallback`. Its roles
+replace the categories above for this run only (`meta.engine_overrides` says
+which). Titles `leads.py` does not recognise are moved by hand, as section 3
+says. If the profile's `people.max_per_company` differs from the email
+skill's limit, show that conflict and keep the profile's number unless the
+rep says otherwise.
+
 ## 2. Search, free
 
 Use `apollo_mixed_people_api_search` with `per_page: 100`.

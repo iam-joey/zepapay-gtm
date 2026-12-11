@@ -9,7 +9,10 @@ Everything here is free: web research plus Apollo's free counts. Spend no
 Apollo credits in this flow.
 
 When the rep already says who to target ("forex brokers in Cyprus"), skip
-this and go to step 1 (`flows/find-companies.md`).
+this and go to step 1 (`flows/find-companies.md`). Skip it too when the
+folder has an ICP profile for the brand (`icp-profiles/<brand>/profile.json`,
+`SKILL.md` "Before anything", item 4): the profile is the target. Say which
+profile and version, and go to step 1.
 
 The first line of the reply is "Before step 1: Understand the brand."
 
@@ -228,6 +231,11 @@ and its own rows in the log.
 Add a `Research` row to the team log (`flows/log.md`): the brand, the buyer
 types proposed and the one the rep picked, in one or two sentences. The row's
 Link is the brand's website.
+
+If the `icp-builder` skill is installed, add one line to the reply: "Running
+<Brand> again? Say 'build an ICP for <Brand>' to save this as a reusable
+profile." It reuses this brand profile and the pick, so nothing is
+researched twice. If it is not installed, leave the line out.
 
 Then stop. Finding the companies (`flows/find-companies.md`) is step 1, in
 its own reply. It starts from `buyer_type.md` and still shows the rep the

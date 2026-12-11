@@ -127,6 +127,23 @@ Step 6 uses the `highrisk-cold-email` skill.
   `https://github.com/knivef/highrisk-cold-email/tree/main/dist` and upload
   it under Settings > Skills.
 
+### The ICP builder (recommended)
+
+The `icp-builder` skill saves a brand's target as a reusable profile:
+buyer group, leave-outs, countries, role order, credit cap, segments and
+sending plan, through a few multiple-choice questions. "Run <Brand>'s ICP"
+then starts at step 1 with those filters. It is optional: never hold up the
+setup for it, and ask once.
+
+- **Claude Code:** `claude plugin install zepapay-icp-builder@zepapay-gtm`
+  in a terminal, then restart Claude.
+- **Claude chat and Cowork:** download `icp-builder.skill` from
+  `https://github.com/knivef/zepapay-emails-gtm/tree/main/dist` and upload
+  it under Settings > Skills.
+
+If the rep skips it, the brand step still proposes who to target on every
+run.
+
 ## 2. Test each connection
 
 Do one small, free, read-only call per service and show the result as a short
@@ -203,6 +220,7 @@ Where the file goes:
 End with three or four examples, so they know what to type next:
 
 - "Here is our site. Who should we go after?"
+- "Build an ICP for RampMatch." (with the ICP builder), then "Run RampMatch's ICP."
 - "Find forex brokers in Cyprus."
 - "Here is a list of companies. Find the decision makers."
 - "Which mailboxes are warmed up?"

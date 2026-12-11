@@ -37,6 +37,14 @@ The free lookup returns no size, but it filters by size. To record each
 company's size, run the same search once per size range ("1,10", "11,50",
 "51,100", ...) and note which range each company came back in.
 
+If an ICP profile is in force (`SKILL.md`, "Before anything"), take the
+filters from its `apollo.company_search` block instead of building them from
+a description, and show them in the same table, with the profile's name and
+version above it. Above the profile's `targeting.split_rule` count, split by
+its regions (`apollo.region_splits`) and show the count per region before
+going on. Apply `apollo.post_filters` when you review the list. The rep can
+still change a filter for this run; that does not change the profile.
+
 ## 2. Search, free
 
 Use `apollo_organizations_lookup`. It costs no credits. Send

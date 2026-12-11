@@ -2,7 +2,7 @@
   "name": "zepapay-gtm",
   "owner": { "name": "iam-joey" },
   "metadata": {
-    "description": "Zepapay's outbound sales workflow and the email skill it depends on."
+    "description": "Zepapay's outbound sales workflow, the email skill it depends on and the recommended ICP builder."
   },
   "plugins": [
     {
@@ -14,6 +14,11 @@
       "name": "highrisk-cold-email",
       "source": { "source": "url", "url": "https://github.com/knivef/highrisk-cold-email.git" },
       "description": "The sales team's cold email skill: brands, claims rules, writing style. Lives in its own repo."
+    },
+    {
+      "name": "zepapay-icp-builder",
+      "source": { "source": "url", "url": "https://github.com/knivef/zepapay-emails-gtm.git" },
+      "description": "Recommended. Builds and refines a brand's ICP as a saved, Apollo-ready profile that zepapay-gtm runs from step 1 (\"run RampMatch's ICP\"). Lives in its own repo."
     }
   ]
 }
