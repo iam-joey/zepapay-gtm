@@ -221,6 +221,7 @@ Put this in the row's page body:
 ```
 Rules       defaults version 1
             + my rules: at most 2 people per company
+ICP         RampMatch v3 (icp-profiles/rampmatch/profile.json), or "none"
 Campaigns   Europe Accepts Crypto | TEST | Offrampr | Finance     41 leads  <link>
             Europe Accepts Crypto | TEST | Offrampr | Leadership  83 leads  <link>
 Emails      Finance 1: recipients want bank money, "<subject>"
@@ -236,7 +237,8 @@ Credits     124 Apollo credits
 ```
 
 Under `Rules`, list every rule from `my-rules.md` that differed from the
-defaults in this run. That line is what lets someone compare two versions and
+defaults in this run. Under `ICP`, name the profile and version the run used
+(`SKILL.md`, "Before anything", item 4), or "none". That line is what lets someone compare two versions and
 see why the results differ.
 
 Do not store the leads themselves or the full email text in a release. They

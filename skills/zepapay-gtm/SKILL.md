@@ -26,6 +26,16 @@ rep is, read that one file, and follow it.
    then on. Do not ask "this run or from now on?". See "Learn from the
    rep's feedback" below. `rules/my-rules-template.md` is the starting
    point for a rep who has none.
+4. **An ICP profile, if there is one.** When the rep names a brand and the
+   project folder has `icp-profiles/<brand>/profile.json` (or the rep
+   attaches one), read it. The `icp-builder` skill makes these. Its `apollo`
+   blocks are the search filters for steps 1 and 2. Its `people`,
+   `segments`, `messaging` and `run` blocks are rules for this run only;
+   `meta.engine_overrides` lists where they differ from the defaults. They
+   rank above `my-rules.md` and below the Fixed rules, which still win. A
+   profile whose `meta.status` is `draft` is not run: say so and offer to
+   finish it with the ICP builder. Say in one line which profile is in
+   force: "Using ICP profile RampMatch v3."
 
 Tell the rep in one line which of their own rules are in force for this run.
 
@@ -66,6 +76,10 @@ Do not save:
 
 - Something for this time only ("for this list", "just today"). Apply it
   and leave the file alone.
+- A rule that comes from an ICP profile. It belongs to that profile and that
+  run. When the rep corrects the targeting of a profile ("drop LATAM for
+  RampMatch"), apply it to this run and say that the ICP builder can save it
+  as the profile's next version ("refine RampMatch's ICP").
 - A value that breaks a Fixed rule. Tell the rep which rule it conflicts
   with.
 - Something that could mean two things. Ask one short question first.
@@ -178,6 +192,7 @@ something went wrong that they need to understand before choosing.
 | # | Step | Flow | Cost |
 |---|---|---|---|
 | | Understand the brand: a website in, 3 to 5 buyer types out, the rep picks one (when the rep starts from a brand, not a target) | `flows/understand-brand.md` | Free |
+| | Or run from a saved ICP profile: it replaces the brand step, and its filters go straight into step 1 | `icp-profiles/<brand>/profile.json`, made by the `icp-builder` skill | Free |
 | | Decide where to aim: region, competitors, who buys from them (optional) | `flows/research-market.md` | Free |
 | 1 | Find companies | `flows/find-companies.md` | Free |
 | 2 | Find people in those companies | `flows/find-people.md` | Free |
@@ -209,7 +224,9 @@ The rep does not have to begin at step 1. Look at what they brought:
 
 | What the rep brings | Start at |
 |---|---|
+| A brand with an ICP profile in the folder ("run RampMatch's ICP", "run RampMatch") | 1. Find companies, with the profile's filters |
 | A brand name or a website, and no target ("run Sepa Mint", "who should we go after") | Understand the brand (`flows/understand-brand.md`) |
+| "Build an ICP for X", "refine X's ICP", campaign results to learn from | The `icp-builder` skill, if it is installed. If not, say it is recommended and how to install it (`flows/onboarding.md`, "The ICP builder"), then offer the brand step |
 | A description ("crypto companies in Europe") | 1. Find companies |
 | A list of companies (a file or an Apollo list) | 2. Find people |
 | A list of people with no emails | 3. Sort and trim |
